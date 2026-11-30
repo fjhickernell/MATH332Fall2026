@@ -12,8 +12,10 @@ SVD and the later extensions are optional reading outside assessment coverage.
 Quiz 5 is Tuesday, December 1, during the last 15 minutes in PH 109. The
 20-point quiz covers **Matrix Spaces and Rank** and **Eigenvalues and
 Eigenvectors**. Canvas already lists [Quiz 5 Coverage](https://iit.instructure.com/courses/23913/discussion_topics/110773).
-Review the existing On Paper assignment and announcement settings before making
-any further Canvas changes. The Dashboard records the December 7 grading deadline.
+Fred confirmed on November 30 that the quiz was prepared, printed, and emailed
+to the Center for Disability Resources (CDR). Confirm CDR receipt. Review the
+existing On Paper assignment and announcement settings before making further
+Canvas changes. Complete grading by December 7.
 
 ## November 24 makeup lecture — posted to All Sections
 
