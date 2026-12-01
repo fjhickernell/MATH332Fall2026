@@ -2318,9 +2318,9 @@ choose an orthonormal basis without changing the eigenvalue.
 
 [Spectral theorem]{.alert}: every real symmetric matrix is [orthogonally diagonalizable]{.alert}
 
-It has a real orthonormal eigenbasis
+Choose a real orthonormal eigenbasis $\mathcal{Q}=\{\vct{q}_1,\ldots,\vct{q}_n\}$
 
-Put its unit eigenvectors in $\mat{Q}$, in the same order as $\mat{D}$:
+Put the vectors in $\mat{Q}=[\vct{q}_1\ \cdots\ \vct{q}_n]$, in the order of the eigenvalues in $\mat{D}$
 
 $$
 \mat{Q}^\top\mat{Q}=\mat{I},\qquad
