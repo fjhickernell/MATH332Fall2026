@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-11-30">
+  <meta name="dcterms.date" content="2026-12-01">
   <title>MATH 332 — Fall 2026</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -643,7 +643,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">November 30, 2026</p>
+  <p class="date">December 1, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center">
 <h1>Course Map</h1>
@@ -2255,18 +2255,111 @@ c_k=\langle q_k,f\rangle
 <section>
 <section id="course-recap" class="title-slide slide level1 center">
 <h1>What Can We Do with Vectors and Matrices?</h1>
-<p>* Optional</p>
 <h3>
 Solve
 </h3>
 <ul>
-<li>Systems of equations <span class="math inline">\(\mat{A}\vct{x}=\vct{b} \xrightarrow{\text{augmented matrix}} [\mat{A} \mid \vct{b}] \xrightarrow[\text{get echelon form}]{\text{row operations}} [\mat{U} \mid \vct{c}] \xrightarrow{\text{back substitution}} \vct{x}\)</span>
+<li><p>Solve <span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span> by row-reducing <span class="math inline">\([\mat{A}\mid\vct{b}]\)</span> and reading the <a href="01-systems-and-matrices.html#pivots-organize-elimination">pivots</a></p>
 <ul>
-<li>One solutions if every row has a <span class="alert">pivot</span></li>
-<li>Otherwise, zero or infinitely many solutions, depending on <span class="math inline">\(\vct{b}\)</span></li>
+<li>Augmented-column pivot gives <span class="math inline">\([0\ \cdots\ 0\mid c_i]\)</span>, a contradiction <span class="math inline">\(0=c_i\)</span> with <span class="math inline">\(c_i\ne 0\)</span></li>
+<li>Coefficient pivot in every row <span class="math inline">\(\implies\)</span> solvable for every <span class="math inline">\(\vct{b}\)</span></li>
+<li>Pivot in every coefficient column <span class="math inline">\(\implies\)</span> at most one solution</li>
 </ul></li>
-<li>Matrix <span class="alert">inversion</span> <span class="math inline">\([\mat{A}\mid\mat{I}]\longrightarrow[\mat{I}\mid\mat{A}^{-1}]\)</span> for nonsingular (square) <span class="math inline">\(\mat{A}\)</span></li>
-<li>Regression finds <span class="math inline">\(\displaystyle \widehat{\vct{x}} := \argmin_{\vct{x}} \lVert \mat{A} \vct{x} - \vct{b} \rVert = (\mat{A}^\top\mat{A})^{-1} \mat{A}^\top \vct{b} = \mat{R}^{-1} \mat{Q}^\top \vct{b}\)</span></li>
+<li><p>Write all solutions as <span class="math inline">\(\vct{x}\in\vct{x}_p+\operatorname{null}(\mat{A})\)</span> for a particular solution <span class="math inline">\(\vct{x}_p\)</span></p></li>
+<li><p>This <span class="math inline">\(2\times3\)</span> system is solvable for every <span class="math inline">\(\vct{b}\in\reals^2\)</span> because both rows have coefficient pivots</p>
+<p><span class="math display">\[
+  \left[\begin{array}{ccc|c}1&amp;2&amp;0&amp;b_1\\2&amp;4&amp;1&amp;b_2\end{array}\right]
+  \quad\xrightarrow{R_2\gets R_2-2R_1}\quad
+  \left[\begin{array}{ccc|c}\boxed{1}&amp;2&amp;0&amp;b_1\\0&amp;0&amp;\boxed{1}&amp;b_2-2b_1\end{array}\right]
+  \]</span></p>
+<ul>
+<li>Pivots in columns 1 and 3 leave <span class="math inline">\(x_2=t\)</span> free, with <span class="math inline">\(x_1=b_1-2t\)</span>, <span class="math inline">\(x_3=b_2-2b_1\)</span>, and <span class="math inline">\(t\in\reals\)</span></li>
+</ul></li>
+<li><p>Invert a nonsingular square matrix <span class="math inline">\(\qquad [\mat{A}\mid\mat{I}]\longrightarrow[\mat{I}\mid\mat{A}^{-1}]\)</span></p></li>
+</ul>
+<aside class="notes">
+<p>Write r = rank(A) and n for the number of unknowns. An augmented-column pivot makes the augmented rank larger than r. With equal ranks, there is one solution when r = n, otherwise infinitely many over the reals. In the 2-by-3 example, every right-hand side gives a line of solutions parametrized by <span class="math inline">\(t\in\reals\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<ul>
+<li><p><a href="#/fit-a-line-to-three-observations">Fit by least squares</a> by making the residual as short as possible</p>
+<p><span class="math display">\[
+  \widehat{\vct{x}}\in\argmin_{\vct{x}}\|\mat{A}\vct{x}-\vct{b}\|^2
+  \quad\Longleftrightarrow\quad
+  \mat{A}^\top(\vct{b}-\mat{A}\widehat{\vct{x}})=\vct{0}
+  \]</span></p></li>
+<li><p>For full column rank, get the unique coefficients from the normal equations or reduced QR</p>
+<p><span class="math display">\[
+  \widehat{\vct{x}}=(\mat{A}^\top\mat{A})^{-1}\mat{A}^\top\vct{b},
+  \qquad
+  \mat{A}=\mat{Q}\mat{R}\ \longrightarrow\ \mat{R}\widehat{\vct{x}}=\mat{Q}^\top\vct{b}
+  \]</span></p></li>
+<li><p>* Use the <a href="#/the-pseudoinverse-reverses-the-nonzero-stretches">SVD pseudoinverse</a> for the least-squares solution of minimum norm, even with rank deficiency</p>
+<p><span class="math display">\[
+  \widehat{\vct{x}}=\mat{A}^{\dagger}\vct{b}
+  =\mat{V}_r\mat{\Sigma}_r^{-1}\mat{U}_r^\top\vct{b}
+  =\sum_{j=1}^r\frac{\vct{U}_j^\top\vct{b}}{\sigma_j}\vct{V}_j
+  \]</span></p></li>
+</ul>
+<div class="small text-end">
+<p>* Optional topic</p>
+</div>
+<aside class="notes">
+<p>The inverse formula for the normal equations is an identity. With QR, compute <span class="math inline">\(\mat{Q}^\top\vct{b}\)</span> and use back substitution. In the compact SVD only the positive singular values occur, and the pseudoinverse selects the coefficient vector with smallest Euclidean norm among all least-squares minimizers. For full column rank this is the same unique solution as with QR.</p>
+<ul>
+<li>Weighted least squares minimizes <span class="math inline">\(\|\mat{W}^{1/2}(\mat{A}\vct{x}-\vct{b})\|^2\)</span>. Small singular values amplify perturbations. In the full-column-rank case the 2-norm condition number is <span class="math inline">\(\sigma_{\max}/\sigma_{\min}\)</span>. Truncation and ridge limit the influence of small singular values.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<h3>
+Add, multiply, and transpose
+</h3>
+<ul>
+<li><p>Add and scale componentwise for vectors or matrices of the same shape</p>
+<p><span class="math display">\[
+  (\alpha\vct{u}+\beta\vct{v})_i=\alpha u_i+\beta v_i,
+  \qquad
+  (\alpha\mat{A}+\beta\mat{B})_{ij}=\alpha a_{ij}+\beta b_{ij}
+  \]</span></p></li>
+<li><p><a href="01-systems-and-matrices.html#matrix-matrix-multiplication-collects-dot-products">Multiply matrices</a> when the inner dimensions agree</p>
+<p><span class="math display">\[
+  (\mat{A}\mat{B})_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj},
+  \qquad
+  \mat{A}\in\reals^{m\times n},\quad \mat{B}\in\reals^{n\times p},\quad
+  \mat{A}\mat{B}\in\reals^{m\times p}
+  \]</span></p></li>
+<li><p>Regroup and distribute compatible products <span class="math inline">\(\qquad (\mat{A}\mat{B})\mat{C}=\mat{A}(\mat{B}\mat{C})\)</span>, <span class="math inline">\(\quad \mat{A}(\mat{B}+\mat{C})=\mat{A}\mat{B}+\mat{A}\mat{C}\)</span></p></li>
+<li><p>Transpose to exchange rows and columns</p>
+<p><span class="math display">\[
+  (\mat{A}^\top)_{ij}=a_{ji},
+  \qquad (\mat{A}^\top)^\top=\mat{A},
+  \qquad (\mat{A}\mat{B})^\top=\mat{B}^\top\mat{A}^\top
+  \]</span></p></li>
+<li><p>Form a dot product or an outer product for <span class="math inline">\(\vct{u},\vct{v}\in\reals^n\)</span> <span class="math inline">\(\qquad \vct{u}^\top\vct{v}=\sum_i u_iv_i\)</span>, <span class="math inline">\(\quad (\vct{u}\vct{v}^\top)_{ij}=u_iv_j\)</span></p></li>
 </ul>
 </section>
 <section class="slide level2">
@@ -2274,79 +2367,180 @@ Solve
 <h3>
 Represent
 </h3>
+<ul>
+<li><p>Work in a <a href="06-general-vector-spaces.html#a-vector-space-starts-with-objects-and-two-operations">vector space</a> of tuples, polynomials, functions, or matrices</p>
+<ul>
+<li>Test a subspace <span class="math inline">\(S\subseteq V\)</span> by checking <span class="math inline">\(0\in S\)</span> and <span class="math inline">\(\alpha u+\beta v\in S\)</span> for all <span class="math inline">\(u,v\in S\)</span> and scalars <span class="math inline">\(\alpha,\beta\)</span></li>
+</ul></li>
+<li><p>Expand in a basis <span class="math inline">\(\mathcal{B}=\{b_1,\ldots,b_n\}\)</span> that <span class="alert">spans</span> <span class="math inline">\(V\)</span> and is <span class="alert">linearly independent</span></p>
+<p><span class="math display">\[
+  x=\sum_{j=1}^n c_jb_j=[b_1\ \cdots\ b_n][x]_{\mathcal{B}},
+  \qquad [x]_{\mathcal{B}}=[c_1,\ldots,c_n]^\top,
+  \qquad \dim V=n
+  \]</span></p></li>
+<li><p>Change coordinates in <span class="math inline">\(\reals^n\)</span> using basis matrices <span class="math inline">\(\mat{P}_{\mathcal{B}}\)</span> and <span class="math inline">\(\mat{P}_{\mathcal{C}}\)</span> <span class="math inline">\(\qquad [\vct{x}]_{\mathcal{C}}=\mat{P}_{\mathcal{C}}^{-1}\mat{P}_{\mathcal{B}}[\vct{x}]_{\mathcal{B}}\)</span></p></li>
+<li><p>Read the <a href="08-matrix-spaces-and-rank.html#a-matrix-has-four-fundamental-subspaces">matrix spaces</a> of <span class="math inline">\(\mat{A}\in\reals^{m\times n}\)</span> from elimination</p>
+<ul>
+<li><p>The original pivot columns <span class="math inline">\(\vct{A}_{j_1},\ldots,\vct{A}_{j_r}\)</span> form a basis for <span class="math inline">\(\operatorname{col}(\mat{A})\)</span></p>
+<p><span class="math display">\[\begin{gather*}
+\operatorname{col}(\mat{A})=\operatorname{span}\{\vct{A}_{j_1},\ldots,\vct{A}_{j_r}\},
+\qquad \operatorname{rank}(\mat{A})=r,
+\qquad \operatorname{nullity}(\mat{A})=n-r \\
+\operatorname{col}(\mat{A})=\operatorname{null}(\mat{A}^\top)^\perp,
+\qquad \operatorname{row}(\mat{A})=\operatorname{null}(\mat{A})^\perp \\
+\mat{A}\vct{x}=\vct{b}\;\text{is solvable}\iff\vct{b}\in\operatorname{col}(\mat{A}),
+\qquad \text{columns are independent}\iff\operatorname{null}(\mat{A})=\{\vct{0}\}
+\end{gather*}\]</span></p></li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>The column-space basis uses the original columns with the indicated indices. The nonzero echelon rows give a basis for the row space. Set the right-hand side to zero and vary one free variable at a time to find a basis for the null space. The left null space solves <span class="math inline">\(\mat{A}^\top\vct{y}=\vct{0}\)</span>. A nonzero Wronskian at one point certifies independence of functions with the required derivatives.</p>
+<p>For covariance PCA, the centered data matrix <span class="math inline">\(\mat{X}\)</span> has <span class="math inline">\(m&gt;1\)</span> rows. Unit eigenvectors <span class="math inline">\(\vct{q}_j\)</span> of <span class="math inline">\(\mat{X}^\top\mat{X}/(m-1)\)</span> give scores <span class="math inline">\(\mat{X}\vct{q}_j\)</span> of sample variance <span class="math inline">\(\|\mat{X}\vct{q}_j\|^2/(m-1)=\lambda_j\)</span>. See <a href="08-matrix-spaces-and-rank.html#pca-separates-sample-variation-from-zero-variation-directions">principal directions</a>.</p>
+<ul>
+<li>Fourier coordinates use <span class="math inline">\(c_k=\langle q_k,f\rangle\)</span> for orthonormal modes. Frames, infinite bases, and tensor product bases give further ways to represent objects. Kernels and ranges generalize null and column spaces.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
 <h3>
 Decompose or factor
 </h3>
+<ul>
+<li><p>Record elimination of a square matrix as <span class="math inline">\(\mat{A}=\mat{P}\mat{L}\mat{U}\)</span>, with <span class="math inline">\(\mat{L}\)</span> unit lower and <span class="math inline">\(\mat{U}\)</span> upper triangular</p></li>
+<li><p>Find eigenvalues and eigenspaces over the chosen field, then diagonalize when they provide a basis</p>
+<p><span class="math display">\[\begin{gather*}
+  \det(\lambda\mat{I}-\mat{A})=0,\qquad
+  E_\lambda=\operatorname{null}(\mat{A}-\lambda\mat{I}),\qquad
+  \text{eigenbasis exists}\iff\sum_\lambda\dim E_\lambda=n \\
+  \mat{A}=\mat{V}\mat{D}\mat{V}^{-1},
+  \qquad \mat{D}=\operatorname{diag}(\lambda_j),
+  \qquad \mat{A}=\mat{Q}\mat{D}\mat{Q}^\top\quad\text{(real symmetric)}
+  \end{gather*}\]</span></p></li>
+<li><p>Check the spectrum over <span class="math inline">\(\mathbb{C}\)</span>, counting algebraic multiplicity <span class="math inline">\(\qquad \operatorname{tr}(\mat{A})=\sum_j\lambda_j\)</span>, <span class="math inline">\(\quad \det(\mat{A})=\prod_j\lambda_j\)</span></p></li>
+<li><p>Build an orthonormal column basis by Gram–Schmidt <span class="math inline">\(\qquad \mat{A}=\mat{Q}\mat{R}\)</span>, <span class="math inline">\(\mat{Q}^\top\mat{Q}=\mat{I}\)</span>, <span class="math inline">\(\mat{R}\)</span> upper triangular (full column rank)</p></li>
+<li><p>* Factor through original pivot columns and nonzero RREF rows <span class="math inline">\(\qquad \mat{A}=\mat{C}\mat{R}\)</span></p></li>
+<li><p>* Factor into singular directions and positive stretches <span class="math inline">\(\qquad \mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top\)</span></p></li>
+</ul>
+<div class="small text-end">
+<p>* Optional topics</p>
+</div>
+<aside class="notes">
+<p>In the PLU factorization, P restores the original row order. Nonreal eigenvalues of a real matrix occur in conjugate pairs. Gram–Schmidt gives reduced QR for full column rank. The R in the rank factorization is the nonzero part of the RREF and has a separate role.</p>
+<ul>
+<li>The compact SVD retains the r positive singular values. Keeping the largest k terms <span class="math inline">\(\sum_{j=1}^k\sigma_j\vct{U}_j\vct{V}_j^\top\)</span> gives a best rank-at-most-k approximation in both the spectral and Frobenius norms.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
 <h3>
 Length and angles
 </h3>
+<ul>
+<li><p>Choose an <span class="alert">inner product</span> <span class="math inline">\(\langle u, v\rangle\)</span> for real vectors or real continuous functions</p>
+<p><span class="math display">\[
+  \vct{u}^\top\vct{v},\qquad
+  \vct{u}^\top\mat{W}\vct{v}\ \ (\mat{W}\text{ symmetric positive definite}),
+  \qquad \int_a^b u(t)v(t)\,\dif t\quad(a&lt;b)
+  \]</span></p></li>
+<li><p>Measure length, distance, and angle</p>
+<p><span class="math display">\[\begin{gather*}
+  \|\vct{u}\|=\sqrt{\langle\vct{u},\vct{u}\rangle},
+  \qquad d(\vct{u},\vct{v})=\|\vct{u}-\vct{v}\|,
+  \qquad |\langle\vct{u},\vct{v}\rangle|\le\|\vct{u}\|\,\|\vct{v}\| \\
+  \cos\theta=\frac{\langle\vct{u},\vct{v}\rangle}{\|\vct{u}\|\,\|\vct{v}\|}
+  \quad(\vct{u}\ne\vct{0},\;\vct{v}\ne\vct{0})
+  \end{gather*}\]</span></p></li>
+<li><p>Project in the Euclidean inner product onto <span class="math inline">\(S=\operatorname{col}(\mat{Q})\)</span>, with <span class="math inline">\(\mat{Q}^\top\mat{Q}=\mat{I}\)</span></p>
+<p><span class="math display">\[
+  \vct{p}=\mat{Q}\mat{Q}^\top\vct{b},
+  \qquad \vct{b}-\vct{p}\in S^\perp,
+  \qquad \|\vct{b}\|^2=\|\vct{p}\|^2+\|\vct{b}-\vct{p}\|^2
+  \]</span></p></li>
+</ul>
+</section>
+<section class="slide level2">
+
 <h3>
 Area and volume
 </h3>
+<ul>
+<li><p>Measure area and signed volume from edges <span class="math inline">\(\vct{u},\vct{v},\vct{w}\in\reals^3\)</span></p>
+<p><span class="math display">\[\begin{align*}
+  \text{Parallelogram area}&amp;=\|\vct{u}\times\vct{v}\| \\
+  \text{Parallelepiped signed volume}&amp;=(\vct{u}\times\vct{v})^\top\vct{w}
+    =\det([\vct{u}\ \vct{v}\ \vct{w}])
+  \end{align*}\]</span></p></li>
+<li><p>Scale volume by <span class="math inline">\(|\det(\mat{A})|\)</span> under a square linear map</p>
+<p><span class="math display">\[\begin{gather*}
+  \det(\mat{A})=(-1)^s\prod_i u_{ii}
+  \quad\text{(reduce to upper triangular}\;\mat{U}\;\text{using}\;s\;\text{swaps and no row scaling)} \\
+  \det(\mat{B}\mat{A})=\det(\mat{B})\det(\mat{A}),
+  \qquad \det(\mat{A})\ne 0\iff\mat{A}\text{ is invertible}
+  \end{gather*}\]</span></p></li>
+<li><p>Scale volume locally by <span class="math inline">\(|\det(\mat{J})|\)</span> for a differentiable coordinate map with square Jacobian <span class="math inline">\(\mat{J}\)</span></p></li>
+</ul>
+</section>
+<section class="slide level2">
+
 <h3>
 Transform
 </h3>
 <ul>
-<li>Add, scale, multiply, transpose — <span class="math inline">\(\alpha\vct{u}+\beta\vct{v}\)</span>, <span class="math inline">\(\alpha\mat{A}+\beta\mat{B}\)</span>, <span class="math inline">\(\mat{A}\mat{B}\)</span>, <span class="math inline">\(\mat{A}^\top\)</span></li>
-<li>Apply a map — <span class="math inline">\(\mat{A}\vct{x}=\sum_j x_j\vct{A}_j\)</span>, with <span class="math inline">\((\mat{A}\vct{x})_i=\vct{a}_i^\top\vct{x}\)</span></li>
-<li>Build maps from basis images — <span class="math inline">\(\mat{A}=[T(\vct{e}_1)\ \cdots\ T(\vct{e}_n)]\)</span> for rotations, reflections, stretches, projections</li>
-<li>Compose and undo — <span class="math inline">\((\mat{B}\mat{A})\vct{x}=\mat{B}(\mat{A}\vct{x})\)</span>, <span class="math inline">\((\mat{B}\mat{A})^{-1}=\mat{A}^{-1}\mat{B}^{-1}\)</span></li>
-<li>Determinant — <span class="math inline">\(\det(\mat{A})=(-1)^s\prod_i u_{ii}\)</span> after <span class="math inline">\(s\)</span> swaps and elimination without row scaling</li>
-<li>Signed scale — <span class="math inline">\(\det(\mat{A}\mat{B})=\det(\mat{A})\det(\mat{B})\)</span>, <span class="math inline">\(\det(\mat{A})\ne0\iff\mat{A}\)</span> invertible</li>
-<li>Local scale <span class="math inline">\(\lvert\det(\mat{J})\rvert\)</span>, Wronskian <span class="math inline">\(W(t)\ne0\implies\)</span> independent functions</li>
+<li><p>Build the standard matrix of a linear map from the images of the standard basis vectors</p>
+<p><span class="math display">\[
+  \mat{A}=[T(\vct{e}_1)\ \cdots\ T(\vct{e}_n)],
+  \qquad \mat{A}\vct{x}=\sum_j x_j\vct{A}_j,
+  \qquad (\mat{A}\vct{x})_i=\vct{a}_i^\top\vct{x}
+  \]</span></p></li>
+<li><p>Use domain basis <span class="math inline">\(\mathcal{B}\)</span> and codomain basis <span class="math inline">\(\mathcal{C}\)</span> <span class="math inline">\(\qquad \mat{M}_{\mathcal{C}\leftarrow\mathcal{B}}=\mat{P}_{\mathcal{C}}^{-1}\mat{A}\mat{P}_{\mathcal{B}}\)</span></p></li>
+<li><p>Compose maps and undo a composition <span class="math inline">\(\qquad (\mat{B}\mat{A})\vct{x}=\mat{B}(\mat{A}\vct{x})\)</span>, <span class="math inline">\(\quad (\mat{B}\mat{A})^{-1}=\mat{A}^{-1}\mat{B}^{-1}\)</span> for invertible factors</p></li>
+<li><p>Evaluate matrix functions by diagonalizing when possible <span class="math inline">\(\qquad \mat{A}=\mat{V}\mat{D}\mat{V}^{-1}\implies f(\mat{A})=\mat{V}f(\mat{D})\mat{V}^{-1}\)</span></p></li>
+<li><p>Model evolution by powers or the matrix exponential</p>
+<p><span class="math display">\[\begin{gather*}
+  \vct{x}_{k+1}=\mat{A}\vct{x}_k\implies \vct{x}_k=\mat{A}^k\vct{x}_0,
+  \qquad \vct{x}'(t)=\mat{A}\vct{x}(t)\implies \vct{x}(t)=e^{t\mat{A}}\vct{x}(0) \\
+  \sum_{k=0}^\infty\mat{A}^k=(\mat{I}-\mat{A})^{-1}
+  \qquad\text{if every}\;|\lambda_j|&lt;1
+  \end{gather*}\]</span></p></li>
 </ul>
-</section>
-<section class="slide level2">
-
-<h2>
-What Can We Do with Vectors and Matrices?
-</h2>
+<aside class="notes">
+<p>Examples include rotations, reflections, stretches and projections.</p>
 <ul>
-<li>Subspace test — <span class="math inline">\(\vct{0}\in S\)</span>, <span class="math inline">\(\alpha\vct{u}+\beta\vct{v}\in S\)</span> for <span class="math inline">\(\vct{u},\vct{v}\in S\)</span></li>
-<li>Span — <span class="math inline">\(\mat{A}\vct{c}=\vct{b}\)</span> solvable · Independence — <span class="math inline">\(\operatorname{null}(\mat{A})=\{\vct{0}\}\)</span></li>
-<li>Basis — independent + spanning, <span class="math inline">\(\dim V=\#\text{ basis vectors}\)</span> for vectors, polynomials, functions, matrices</li>
-<li>Four spaces — original pivot columns, nonzero echelon rows, <span class="math inline">\(\mat{A}\vct{x}=\vct{0}\)</span>, <span class="math inline">\(\mat{A}^\top\vct{y}=\vct{0}\)</span></li>
-<li>Rank and compatibility — <span class="math inline">\(\operatorname{rank}(\mat{A})+\operatorname{nullity}(\mat{A})=n\)</span>, <span class="math inline">\(\vct{b}\in\operatorname{col}(\mat{A})\iff\vct{b}\perp\operatorname{null}(\mat{A}^\top)\)</span></li>
-<li>Change coordinates — <span class="math inline">\([\vct{x}]_{\mathcal C}=\mat{P}_{\mathcal C}^{-1}\mat{P}_{\mathcal B}[\vct{x}]_{\mathcal B}\)</span>, map matrix <span class="math inline">\(\mat{P}_{\mathcal C}^{-1}\mat{A}\mat{P}_{\mathcal B}\)</span></li>
-<li>Eigenvalues and eigenspaces — <span class="math inline">\(\det(\lambda\mat{I}-\mat{A})=0\)</span>, <span class="math inline">\(\operatorname{null}(\mat{A}-\lambda\mat{I})\)</span></li>
-<li>Diagonalize if <span class="math inline">\(\sum_\lambda\dim\operatorname{null}(\mat{A}-\lambda\mat{I})=n\)</span> over the chosen field</li>
-<li>Check the spectrum — <span class="math inline">\(\operatorname{tr}(\mat{A})=\sum_j\lambda_j\)</span>, <span class="math inline">\(\det(\mat{A})=\prod_j\lambda_j\)</span>, conjugate pairs for real <span class="math inline">\(\mat{A}\)</span></li>
-<li>Powers and functions — <span class="math inline">\(f(\mat{A})=\mat{V}f(\mat{D})\mat{V}^{-1}\)</span> in an eigenbasis, <span class="math inline">\(\vct{x}_k=\mat{A}^k\vct{x}_0\)</span>, <span class="math inline">\(\vct{x}(t)=e^{t\mat{A}}\vct{x}(0)\)</span></li>
+<li>Generalized eigenvector chains handle defective matrices. Optional applications include principal axes of quadratic forms, signal transforms and convolution, power iteration and PageRank, and graph Laplacians.</li>
 </ul>
-</section>
-<section class="slide level2">
-
-<h2>
-What Can We Do with Vectors and Matrices?
-</h2>
-<ul>
-<li><span class="math inline">\(\mat{A}=\mat{P}\mat{L}\mat{U}\)</span> — <span class="math inline">\(\mat{P}\)</span> restores row order, <span class="math inline">\(\mat{L}\)</span> unit lower triangular, <span class="math inline">\(\mat{U}\)</span> upper triangular for square <span class="math inline">\(\mat{A}\)</span></li>
-<li>* <span class="math inline">\(\mat{A}=\mat{C}\mat{R}\)</span> — <span class="math inline">\(\mat{C}\)</span> original pivot columns, <span class="math inline">\(\mat{R}\)</span> nonzero RREF rows</li>
-<li><span class="math inline">\(\mat{A}=\mat{V}\mat{D}\mat{V}^{-1}\)</span> — <span class="math inline">\(\mat{V}\)</span> eigenbasis, <span class="math inline">\(\mat{D}=\operatorname{diag}(\lambda_j)\)</span>, <span class="math inline">\(\mat{V}^{-1}=\mat{V}^\top\)</span> for an orthonormal eigenbasis</li>
-<li><span class="math inline">\(\mat{A}=\mat{Q}\mat{R}\)</span> — full column rank, <span class="math inline">\(\mat{Q}^\top\mat{Q}=\mat{I}\)</span>, <span class="math inline">\(\mat{R}\)</span> upper triangular</li>
-<li>* <span class="math inline">\(\mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top\)</span> — SVD, orthonormal columns in <span class="math inline">\(\mat{U}_r,\mat{V}_r\)</span>, positive diagonal <span class="math inline">\(\mat{\Sigma}_r\)</span></li>
-<li>Inner products — <span class="math inline">\(\vct{u}^\top\vct{v}\)</span>, <span class="math inline">\(\vct{u}^\top\mat{W}\vct{v}\)</span> (<span class="math inline">\(\mat{W}\succ0\)</span>), <span class="math inline">\(\int fg\)</span></li>
-<li>Length, distance, angle — <span class="math inline">\(\|\vct{u}\|^2=\langle\vct{u},\vct{u}\rangle\)</span>, <span class="math inline">\(\|\vct{u}-\vct{v}\|\)</span>, <span class="math inline">\(\cos\theta=\langle\vct{u},\vct{v}\rangle/(\|\vct{u}\|\|\vct{v}\|)\)</span></li>
-<li>Cross and triple products — <span class="math inline">\(\vct{u}\times\vct{v}\)</span> normal, <span class="math inline">\(\|\vct{u}\times\vct{v}\|\)</span> area, <span class="math inline">\(\vct{w}^\top(\vct{u}\times\vct{v})\)</span> signed volume</li>
-<li>Gram–Schmidt and projection — orthonormal columns in <span class="math inline">\(\mat{Q}\)</span>, <span class="math inline">\(\vct{p}=\mat{Q}\mat{Q}^\top\vct{b}\)</span></li>
-<li><a href="#/fit-a-line-to-three-observations">Least squares</a> — <span class="math inline">\(\mat{A}^\top(\vct{b}-\mat{A}\widehat{\vct{x}})=\vct{0}\)</span>, solve <span class="math inline">\(\mat{R}\widehat{\vct{x}}=\mat{Q}^\top\vct{b}\)</span> using reduced QR</li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h2>
-What Can We Do with Vectors and Matrices?
-</h2>
-<ul>
-<li>PCA — covariance eigenvectors, variance along direction <span class="math inline">\(j\)</span> given by <span class="math inline">\(\lambda_j\)</span></li>
-<li>Matrix series — <span class="math inline">\(\sum_{k=0}^\infty\mat{A}^k=(\mat{I}-\mat{A})^{-1}\)</span> if every <span class="math inline">\(|\lambda_j|&lt;1\)</span></li>
-<li>* Frames, infinite bases, abstract kernels and ranges, generalized eigenvector chains</li>
-<li>* Weighted least squares — <span class="math inline">\(\min_{\vct{x}}\|\mat{W}^{1/2}(\mat{A}\vct{x}-\vct{b})\|^2\)</span></li>
-<li>* SVD tools — rank-<span class="math inline">\(k\)</span> truncation, <span class="math inline">\(\widehat{\vct{x}}=\mat{A}^+\vct{b}\)</span> (minimum norm), <span class="math inline">\(\kappa(\mat{A})=\sigma_{\max}/\sigma_{\min}\)</span> (full column rank), ridge</li>
-<li>* Function approximation — complex inner products, Fourier coefficients <span class="math inline">\(c_k=\langle q_k,f\rangle\)</span></li>
-<li>* Principal axes and tensors — <span class="math inline">\(\vct{x}^\top\mat{A}\vct{x}=\sum_j\lambda_j y_j^2\)</span> in an orthonormal eigenbasis, product bases <span class="math inline">\(\vct{u}_i\otimes\vct{v}_j\)</span></li>
-<li>* Signals and networks — DFT/FFT, convolution, power iteration, PageRank, graph Laplacians, left-null compatibility</li>
-</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 
 </section></section>
     </div>
