@@ -1756,32 +1756,40 @@ See [principal directions]({{< meta decks.d08.file >}}#pca-separates-sample-vari
 
 <h3>Decompose or factor</h3>
 
-- Record elimination of a square matrix as $\mat{A}=\mat{P}\mat{L}\mat{U}$, with $\mat{L}$ unit lower and $\mat{U}$ upper triangular
+- Record elimination with [compact PLU]({{< meta decks.d03.file >}}#rectangular-plu-uses-compact-factors)
+  $\quad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{P}}_{m\times m}\,\underbrace{\mat{L}}_{m\times k}\,\underbrace{\mat{U}}_{k\times n}$,
+  where $k=\min(m,n)$
 - Find eigenvalues and eigenspaces over the chosen field, then diagonalize when they provide a basis
 
     \begin{gather*}
     \det(\lambda\mat{I}-\mat{A})=0,\qquad
     E_\lambda=\operatorname{null}(\mat{A}-\lambda\mat{I}),\qquad
     \text{eigenbasis exists}\iff\sum_\lambda\dim E_\lambda=n \\
-    \mat{A}=\mat{V}\mat{D}\mat{V}^{-1},
+    \underbrace{\mat{A}}_{n\times n}
+    =\underbrace{\mat{V}}_{n\times n}\,\underbrace{\mat{D}}_{n\times n}\,\underbrace{\mat{V}^{-1}}_{n\times n},
     \qquad \mat{D}=\operatorname{diag}(\lambda_j),
-    \qquad \mat{A}=\mat{Q}\mat{D}\mat{Q}^\top\quad\text{(real symmetric)}
+    \qquad \underbrace{\mat{A}}_{n\times n}
+    =\underbrace{\mat{Q}}_{n\times n}\,\underbrace{\mat{D}}_{n\times n}\,\underbrace{\mat{Q}^\top}_{n\times n}
+    \quad\text{(real symmetric)}
     \end{gather*}
 
-- Check the spectrum over $\mathbb{C}$, counting algebraic multiplicity
-  $\qquad \operatorname{tr}(\mat{A})=\sum_j\lambda_j$,
-  $\quad \det(\mat{A})=\prod_j\lambda_j$
-- Build an orthonormal column basis by Gram–Schmidt
-  $\qquad \mat{A}=\mat{Q}\mat{R}$, $\mat{Q}^\top\mat{Q}=\mat{I}$, $\mat{R}$ upper triangular (full column rank)
-- \* Factor through original pivot columns and nonzero RREF rows $\qquad \mat{A}=\mat{C}\mat{R}$
-- \* Factor into singular directions and positive stretches $\qquad \mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top$
+- Check the spectrum (algebraic multiplicity over $\mathbb{C}$)
+  $\quad \operatorname{tr}(\mat{A})=\sum_j\lambda_j,\quad \det(\mat{A})=\prod_j\lambda_j$
+- Use Gram–Schmidt for full column rank
+  $\quad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{Q}}_{m\times n}\,\underbrace{\mat{R}}_{n\times n}$,
+  $\mat{Q}^\top\mat{Q}=\mat{I}$, $\mat{R}$ upper triangular
+- \* Factor through original pivot columns and nonzero RREF rows
+  $\qquad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{C}}_{m\times r}\,\underbrace{\mat{R}}_{r\times n}$
+- \* Factor into singular directions and positive stretches
+  $\qquad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{U}_r}_{m\times r}\,\underbrace{\mat{\Sigma}_r}_{r\times r}\,\underbrace{\mat{V}_r^\top}_{r\times n}$
 
-::: {.small .text-end}
-\* Optional topics
-:::
+```{=html}
+<div class="small text-end" style="margin-top: -0.6em">* Optional topics</div>
+```
 
 ::: {.notes}
-In the PLU factorization, P restores the original row order.
+In compact PLU, $\mat{P}$ restores the original row order. $\mat{L}$ has ones
+on its diagonal and zeros above it. $\mat{U}$ has zeros below its diagonal.
 Nonreal eigenvalues of a real matrix occur in conjugate pairs. Gram–Schmidt
 gives reduced QR for full column rank. The R in the rank factorization is the
 nonzero part of the RREF and has a separate role.
