@@ -1083,8 +1083,25 @@ In this deck
 </ul>
 </div></div>
 <div class="key-point">
-<p>Algebraic, computational, and geometric views of <span class="alert">reversibility</span></p>
+<p>For square <span class="math inline">\(\mat{A}\)</span>, a <span class="alert">one-sided inverse</span> suffices</p>
+<ul>
+<li><span class="math inline">\(\mat{B}\mat{A}=\mat{I}\)</span> — if <span class="math inline">\(\mat{A}\vct{x}=\vct{0}\)</span>, then <span class="math inline">\(\vct{x}=\mat{B}(\mat{A}\vct{x})=\vct{0}\)</span></li>
+<li><span class="math inline">\(\mat{A}\mat{C}=\mat{I}\)</span> — <span class="math inline">\(\vct{x}=\mat{C}\vct{b}\)</span> solves <span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span> for every <span class="math inline">\(\vct{b}\)</span></li>
+</ul>
 </div>
+<aside class="notes">
+<p>A left inverse gives a trivial homogeneous solution set, so every column has a pivot. A right inverse makes every right-hand side attainable, so every row has a pivot. Either way, a square matrix has all <span class="math inline">\(n\)</span> pivots and is invertible.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="reversible-versus-information-losing" class="slide level2">
 <h2>Reversible versus information-losing</h2>

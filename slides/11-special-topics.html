@@ -783,35 +783,62 @@ In this deck
 </section>
 <section id="signs-distinguish-bowls-from-saddles" class="slide level2">
 <h2>Signs distinguish bowls from saddles</h2>
-<p>For symmetric <span class="math inline">\(\mat{A}\)</span>:</p>
+<p>For real symmetric <span class="math inline">\(\mat{A}\)</span>, write <span class="math inline">\(q(\vct{x})=\vct{x}^\top\mat{A}\vct{x}\)</span></p>
 <table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Eigenvalues</th>
-<th>Quadratic form <span class="math inline">\(\vct{x}^\top\mat{A}\vct{x}\)</span></th>
+<th>Classification</th>
+<th><span class="math inline">\(q(\vct{x})\)</span> for <span class="math inline">\(\vct{x}\ne\vct{0}\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>All positive</td>
-<td>positive definite: positive for every <span class="math inline">\(\vct{x}\ne\vct{0}\)</span></td>
+<td>Positive definite</td>
+<td>Always positive</td>
 </tr>
 <tr class="even">
 <td>All nonnegative</td>
-<td>positive semidefinite: never negative</td>
+<td>Positive semidefinite</td>
+<td>Always <span class="math inline">\(\ge 0\)</span></td>
 </tr>
 <tr class="odd">
-<td>Positive and negative</td>
-<td>indefinite: changes sign</td>
+<td>All negative</td>
+<td>Negative definite</td>
+<td>Always negative</td>
+</tr>
+<tr class="even">
+<td>All nonpositive</td>
+<td>Negative semidefinite</td>
+<td>Always <span class="math inline">\(\le 0\)</span></td>
+</tr>
+<tr class="odd">
+<td>Both signs occur</td>
+<td>Indefinite</td>
+<td>Takes both signs</td>
+</tr>
+<tr class="even">
+<td>All zero</td>
+<td>Both positive and negative semidefinite</td>
+<td>Always zero</td>
 </tr>
 </tbody>
 </table>
-<p>Least-squares curvature: <span class="math inline">\(\mat{A}^\top\mat{A}\)</span></p>
-<p>Ridge curvature: <span class="math inline">\(\mat{A}^\top\mat{A}+\lambda\mat{I}\)</span>, positive definite for <span class="math inline">\(\lambda&gt;0\)</span></p>
+<p>Least squares has positive semidefinite curvature <span class="math inline">\(\mat{B}^\top\mat{B}\)</span> for a design matrix <span class="math inline">\(\mat{B}\)</span>. Ridge adds <span class="math inline">\(\lambda\mat{I}\)</span> with <span class="math inline">\(\lambda&gt;0\)</span> to make it positive definite</p>
+<aside class="notes">
+<p>The semidefinite classes include the definite forms of the same sign. Their intersection consists of the zero form. In principal-axis coordinates, testing <span class="math inline">\(q\)</span> along each eigenvector reveals the sign of its eigenvalue.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="practice-finding-the-principal-directions" class="slide level2">
 <h2>Practice finding the principal directions</h2>
@@ -974,7 +1001,7 @@ y_j=\sum_{\ell=0}^{n-1}h_\ell x_{(j-\ell)\bmod n}\\
 <p>Choose a nonzero <span class="math inline">\(\vct{x}_0\)</span> and repeat <span class="math display">\[\begin{equation*}
 \vct{x}_{k+1}=\frac{\mat{A}\vct{x}_k}{\|\mat{A}\vct{x}_k\|}
 \end{equation*}\]</span></p>
-<p>For a real diagonalizable matrix with <span class="math inline">\(|\lambda_1|&gt;|\lambda_2|\)</span> and a nonzero dominant component:</p>
+<p>Suppose <span class="math inline">\(\mat{A}\)</span> has a real eigenbasis with <span class="math inline">\(|\lambda_1|&gt;|\lambda_2|\ge\cdots\ge|\lambda_n|\)</span> and <span class="math inline">\(\vct{x}_0\)</span> has a nonzero coefficient along the first eigenvector</p>
 <ul>
 <li>Direction approaches the dominant eigenspace</li>
 <li>Typical asymptotic factor: <span class="math inline">\(|\lambda_2/\lambda_1|\)</span></li>

@@ -924,21 +924,16 @@ L=\{P+t\vct{v}:t\in\reals\}
 </section>
 <section id="nonhomogeneous-systems-translate-those-directions" class="slide level2">
 <h2>Nonhomogeneous systems translate those directions</h2>
-<p>Suppose <span class="math inline">\(\vct{x}_p\)</span> is the coordinate column of one solution point of</p>
+<p>Fix one solution point with coordinate column <span class="math inline">\(\vct{x}_p\)</span>, so <span class="math inline">\(\mat{A}\vct{x}_p=\vct{b}\)</span></p>
+<p>For any solution <span class="math inline">\(\vct{x}\)</span>, its displacement from <span class="math inline">\(\vct{x}_p\)</span> is homogeneous</p>
 <p><span class="math display">\[
-\mat{A}\vct{x}=\vct{b}
-\]</span></p>
-<p>Every solution has the form</p>
-<p><span class="math display">\[
-\vct{x}=\vct{x}_p+\vct{z},
+\vct{z}=\vct{x}-\vct{x}_p,
 \qquad
-\mat{A}\vct{z}=\vct{0}
+\mat{A}\vct{z}=\mat{A}\vct{x}-\mat{A}\vct{x}_p=\vct{0}
 \]</span></p>
-<p>Conversely, the difference between any two solutions is homogeneous:</p>
+<p>Conversely, every <span class="math inline">\(\vct{z}\in\operatorname{null}(\mat{A})\)</span> gives a solution</p>
 <p><span class="math display">\[
-\mat{A}\vct{x}_1=\mat{A}\vct{x}_2=\vct{b}
-\quad\Longrightarrow\quad
-\mat{A}(\vct{x}_1-\vct{x}_2)=\vct{0}
+\mat{A}(\vct{x}_p+\vct{z})=\mat{A}\vct{x}_p+\mat{A}\vct{z}=\vct{b}
 \]</span></p>
 <div class="key-point">
 <p>For a consistent system, the solution set is an <span class="alert">affine set</span>:<br> Solution set <span class="math inline">\(=\)</span> one solution point <span class="math inline">\(+\)</span> all homogeneous directions</p>

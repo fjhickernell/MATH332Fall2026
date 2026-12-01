@@ -821,20 +821,18 @@ T_{\mat{A}}(\mathcal S)
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:53%;">
-<p>For base length <span class="math inline">\(L&gt;0\)</span>, choose a perpendicular unit vector</p>
-<p><span class="math display">\[\begin{align*}
-L&amp;=\sqrt{a^2+c^2},
-&amp;\vct{n}&amp;=\frac1L\begin{bmatrix}-c\\a\end{bmatrix},\\
-\vct{A}_1^{\mathsf T}\vct{n}&amp;=0,
-&amp;\lVert\vct{n}\rVert&amp;=1,\\[2mm]
-h\;\text{(height)}&amp;=\abs{\vct{A}_2^{\mathsf T}\vct{n}}
-=\frac{\abs{-bc+ad}}{L}
-\end{align*}\]</span></p>
+<p>For base length <span class="math inline">\(L=\sqrt{a^2+c^2}&gt;0\)</span>, the left unit normal is</p>
+<p><span class="math display">\[
+\vct{n}=\frac1L\begin{bmatrix}-c\\a\end{bmatrix}
+\]</span></p>
+<p>The height is the magnitude of the normal component</p>
+<p><span class="math display">\[
+h=\abs{\vct{A}_2^{\mathsf T}\vct{n}}=\frac{\abs{ad-bc}}{L}
+\]</span></p>
 <div class="key-point">
-<p><span class="math display">\[\begin{align*}
-\text{Area}&amp;=(\text{base length})(\text{height})=Lh\\
-&amp;=L\frac{\abs{ad-bc}}{L}=\abs{\det(\mat{A})}
-\end{align*}\]</span></p>
+<p><span class="math display">\[
+\text{Area}=Lh=\abs{ad-bc}=\abs{\det(\mat{A})}
+\]</span></p>
 </div>
 </div></div>
 <ul>
@@ -842,7 +840,7 @@ h\;\text{(height)}&amp;=\abs{\vct{A}_2^{\mathsf T}\vct{n}}
 <li><span class="math inline">\(\vct{n}\)</span> points left of the directed base: <span class="math inline">\(ad-bc&gt;0\)</span> for the other edge on the left, <span class="math inline">\(ad-bc&lt;0\)</span> on the right</li>
 </ul>
 <aside class="notes">
-<p>The dot product with a unit vector gives the signed component in that direction: <span class="math inline">\(\vct{A}_2^{\mathsf T}\vct{n}
+<p>Rotating the base vector a quarter turn counterclockwise gives <span class="math inline">\((-c,a)^{\mathsf T}\)</span>, which is perpendicular to the base and has the same length <span class="math inline">\(L\)</span>. Dividing by <span class="math inline">\(L\)</span> gives a unit vector. The dot product with a unit vector gives the signed component in that direction: <span class="math inline">\(\vct{A}_2^{\mathsf T}\vct{n}
 =\lVert\vct{A}_2\rVert\cos\theta\)</span>, where <span class="math inline">\(\theta\)</span> is the angle between the second edge and the normal. Its absolute value is the perpendicular distance between the parallel sides. This uses elementary projection geometry, independently of any determinant-area formula. If the edges are collinear, the height and determinant are both zero.</p>
 <p>For larger matrices, elimination is our computational route.</p>
 <style type="text/css">
@@ -929,9 +927,9 @@ u_{11}&amp;u_{12}&amp;\cdots&amp;u_{1n}\\
 <p>The same diagonal-product rule holds for lower-triangular matrices</p>
 <p>To compute <span class="math inline">\(\det(\mat{A})\)</span>:</p>
 <ol type="1">
-<li>Eliminate to triangular form using row replacements and swaps</li>
-<li>Avoid normalizing <a href="01-systems-and-matrices.html#pivots-organize-elimination">pivot</a> rows; otherwise track the scaling</li>
-<li>If elimination used <span class="math inline">\(s\)</span> swaps, then <span class="math inline">\(\det(\mat{A})=(-1)^s\prod_{j=1}^n u_{jj}\)</span></li>
+<li>Use row replacements and <span class="math inline">\(s\)</span> row swaps to reach triangular form</li>
+<li>With no row scalings, <span class="math inline">\(\det(\mat{A})=(-1)^s\prod_{j=1}^n u_{jj}\)</span></li>
+<li>For each row scaling <span class="math inline">\(R_i\gets cR_i\)</span> (for example, to normalize a <a href="01-systems-and-matrices.html#pivots-organize-elimination">pivot</a>), divide the signed product by <span class="math inline">\(c\)</span></li>
 </ol>
 </section>
 <section id="the-plu-example-already-contains-the-determinant" class="slide level2">
@@ -1218,7 +1216,7 @@ W(f_1,f_2)(t)
 <p>Hence <span class="math inline">\(c_1=c_2=0\)</span> is the only constant-coefficient relation</p>
 <p><a href="07-bases-dimension-and-coordinates.html#independence-means-the-zero-vector-has-one-construction">Bases and Coordinates</a> will define this property as <span class="alert">linear independence</span></p>
 <aside class="notes">
-<p>This previews linear independence, which will be defined in <a href="07-bases-dimension-and-coordinates.html#independence-means-the-zero-vector-has-one-construction">Bases and Coordinates</a>. For <span class="math inline">\(n\)</span> functions, the Wronskian is an <span class="math inline">\(n\times n\)</span> determinant whose rows use derivatives of orders <span class="math inline">\(0,\ldots,n-1\)</span>. A nonzero Wronskian at one point proves linear independence. The converse fails for arbitrary differentiable functions. For <span class="math inline">\(n\)</span> solutions of the same homogeneous <span class="math inline">\(n\)</span>th-order linear ODE with continuous coefficients, linear independence is equivalent to a nonzero Wronskian at one—and hence every—point. The coefficients in the linear relation are constants, not functions of <span class="math inline">\(t\)</span>.</p>
+<p>This previews linear independence, which will be defined in <a href="07-bases-dimension-and-coordinates.html#independence-means-the-zero-vector-has-one-construction">Bases and Coordinates</a>. For <span class="math inline">\(n\)</span> functions, the Wronskian is an <span class="math inline">\(n\times n\)</span> determinant whose rows use derivatives of orders <span class="math inline">\(0,\ldots,n-1\)</span>. A nonzero Wronskian at one point proves linear independence. The converse requires additional hypotheses. Suppose the <span class="math inline">\(n\)</span> functions solve the same homogeneous <span class="math inline">\(n\)</span>th-order linear ODE in normal form (leading coefficient <span class="math inline">\(1\)</span>) on an interval, with all coefficients continuous there. They are linearly independent on that interval if and only if their Wronskian is nonzero at one point of the interval. In that case it is nonzero throughout the interval. The linear relation uses constant coefficients.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1414,7 +1412,7 @@ a&amp;\rho b&amp;0\\0&amp;0&amp;\rho a\\b&amp;-\rho a&amp;0
 <tr class="odd">
 <td style="text-align: left;">Wronskian</td>
 <td style="text-align: left;">functions and successive derivatives</td>
-<td style="text-align: left;">rules out a constant-coefficient relation</td>
+<td style="text-align: left;">a nonzero value at one point rules out a nontrivial constant-coefficient relation</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Jacobian</td>

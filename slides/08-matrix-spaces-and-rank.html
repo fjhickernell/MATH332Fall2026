@@ -1493,7 +1493,7 @@ W^\perp=\{\vct{z}\in\reals^d:\vct{z}^\top\vct{w}=0
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(\operatorname{row}(\mat{A})=\{[a,b,0]^\top\}\)</span></td>
-<td>Exactly the quantities <span class="math inline">\(ax_1+bx_2\)</span> can be recovered</td>
+<td>The recoverable <span class="alert">linear quantities</span> are exactly <span class="math inline">\(ax_1+bx_2\)</span></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\operatorname{null}(\mat{A}^\top)=\{\vct{0}\}\)</span></td>
@@ -2208,7 +2208,7 @@ y_1+2y_2+y_3=0,
 <p>Preview: Anton §§8.1 and 8.4</p>
 <ul>
 <li><a href="#/a-basis-turns-an-abstract-problem-into-a-matrix-problem">A basis turns an abstract problem into a matrix problem</a></li>
-<li><a href="#/worked-example-differentiation-is-a-matrix">Example: differentiation is a matrix</a></li>
+<li><a href="#/worked-example-differentiation-is-a-matrix">Matrices for polynomial differentiation and evaluation</a></li>
 <li><a href="#/a-well-chosen-basis-can-simplify-an-operator">A well-chosen basis can simplify an operator</a></li>
 </ul>
 </section>
@@ -2251,7 +2251,7 @@ y_1+2y_2+y_3=0,
 </div>
 </section>
 <section id="worked-example-differentiation-is-a-matrix" class="slide level2">
-<h2>Example: differentiation is a matrix</h2>
+<h2>Matrices for polynomial differentiation and evaluation</h2>
 <p>Let <span class="math inline">\(D:\mathbb{P}_2\to\mathbb{P}_1\)</span> send <span class="math inline">\(p\)</span> to <span class="math inline">\(p'\)</span></p>
 <p>Use <span class="math inline">\(\mathcal{B}=\{1,t,t^2\}\)</span> for the input and <span class="math inline">\(\mathcal{C}=\{1,t\}\)</span> for the output</p>
 <p><span class="math display">\[
@@ -2301,6 +2301,42 @@ T(p)=\begin{bmatrix}p(0)\\p(1)\end{bmatrix}
 </div>
 <aside class="notes">
 <p>The columns are (1,1)^T, (0,1)^T, (0,1)^T, so M=[[1,0,0],[1,1,1]]. For p=2-3t+5t^2, the output is (2,4)^T. Its null space consists of coefficient vectors (0,-s,s)^T: the corresponding polynomials are s(t^2-t). The rank is two and nullity one. Adding any multiple of t^2-t leaves both sampled values unchanged. T preserves linear combinations by pointwise evaluation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<h3 id="three-samples-determine-a-unique-interpolating-polynomial">Three samples determine a unique interpolating polynomial</h3>
+<p>Find <span class="math inline">\(p(t)=a+bt+ct^2\)</span> with <span class="math inline">\(p(0)=y_0\)</span>, <span class="math inline">\(p(1)=y_1\)</span> and <span class="math inline">\(p(2)=y_2\)</span></p>
+<p>Eliminate in the system for <span class="math inline">\(a,b,c\)</span></p>
+<p><span class="math display">\[
+\left[\begin{array}{ccc|c}
+1&amp;0&amp;0&amp;y_0\\
+1&amp;1&amp;1&amp;y_1\\
+1&amp;2&amp;4&amp;y_2
+\end{array}\right]
+\;\longrightarrow\;
+\left[\begin{array}{ccc|c}
+1&amp;0&amp;0&amp;y_0\\
+0&amp;1&amp;1&amp;y_1-y_0\\
+0&amp;0&amp;2&amp;y_2-2y_1+y_0
+\end{array}\right]
+\]</span></p>
+<p>For sample values <span class="math inline">\((1,2,7)\)</span>, back substitution gives <span class="math inline">\(c=2\)</span>, <span class="math inline">\(b=-1\)</span>, <span class="math inline">\(a=1\)</span>, so <span class="math inline">\(p(t)=1-t+2t^2\)</span></p>
+<div class="key-point">
+<p>Three pivots guarantee <span class="alert">exactly one</span> polynomial of degree at most two for every triple of sample values</p>
+</div>
+<aside class="notes">
+<p>The first row fixes the constant term. The last row fixes the quadratic coefficient from the second difference. The middle row then fixes the linear coefficient. For any three distinct nodes, uniqueness also follows because the difference of two interpolants would have three roots and degree at most two. The square evaluation map is therefore invertible.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

@@ -994,10 +994,10 @@ input object(s) or state(s)<br><span class="math inline">\(\vct{x}\)</span><br><
 <p>sampled pixel values</p>
 </div>
 </div><div class="column" style="width:40%;">
-<p>Choose an order; read off brightness</p>
+<p>Read the brightness values row by row</p>
 <p><span class="math display">\[
 \vct{x}=\begin{bmatrix}
-17&amp;51&amp;221&amp;238&amp;34&amp;119&amp;\cdots&amp;17
+17&amp;51&amp;221&amp;\cdots&amp;17
 \end{bmatrix}^{\mathsf T}
 \]</span></p>
 <p><span class="math inline">\(4\times4\)</span> <span class="alert">image</span> represented by a <span class="alert">vector</span> in <span class="math inline">\(\reals^{16}\)</span></p>
@@ -1230,7 +1230,7 @@ object coordinates<br><span class="math inline">\(\vct{x}_{\text{object}}\)</spa
 <div class="columns">
 <div class="column" style="width:48%;">
 <svg viewbox="0 0 520 300" width="100%" role="img" aria-label="Three constraint lines meeting at the point 3 comma 3">
-<path d="M40 260H490M40 260V20" stroke="#555" stroke-width="3"></path><path d="M40 55L460 245" stroke="#007acc" stroke-width="5"></path><path d="M90 260L390 54" stroke="#f39c34" stroke-width="5"></path><path d="M250 20V260" stroke="#0f8b8d" stroke-width="5"></path><circle cx="250" cy="150" r="10" fill="#c62828"></circle><text x="267" y="143" font-size="24">(3,3)</text>
+<path d="M40 260H490M40 260V20" stroke="#555" stroke-width="3"></path><path d="M40 40L460 260" stroke="#007acc" stroke-width="5"></path><path d="M145 260L355 40" stroke="#f39c34" stroke-width="5"></path><path d="M250 20V260" stroke="#0f8b8d" stroke-width="5"></path><circle cx="250" cy="150" r="10" fill="#c62828"></circle><text x="267" y="143" font-size="24">(3,3)</text>
 </svg>
 </div><div class="column" style="width:52%;">
 <p>Three sensors; unknown location <span class="math inline">\((x,y)\)</span></p>
@@ -1280,7 +1280,7 @@ x+y&amp;=6 &amp;&amp;\text{sensor 1}\\
 </svg>
 <p><span class="math display">\[
 \hvx
-=\argmin_{\vct{x}}\;\lVert\vct{b}-\mat{A}\vct{x}\rVert^2
+\in\argmin_{\vct{x}}\;\lVert\vct{b}-\mat{A}\vct{x}\rVert^2
 \]</span></p>
 </div></div>
 <div class="key-point">
@@ -1631,25 +1631,17 @@ Dates mark representative introductions or inflection points; adoption overlappe
 <p><span class="math display">\[
 \begin{bmatrix}1&amp;1\end{bmatrix}\vct{x}=4
 \]</span></p>
-<p>Many solutions</p>
+<p>Infinitely many solutions, including <span class="math inline">\((0,4)\)</span>, <span class="math inline">\((1,3)\)</span> and <span class="math inline">\((3,1)\)</span></p>
+<p>Choose the <span class="alert">smallest-norm</span> solution</p>
 <p><span class="math display">\[
-\vct{x}=\begin{bmatrix}0\\4\end{bmatrix},
-\begin{bmatrix}1\\3\end{bmatrix},
-\begin{bmatrix}3\\1\end{bmatrix},\ldots
+\vct{x}_\star=\argmin_{x_1+x_2=4}\lVert\vct{x}\rVert_2
+=\begin{bmatrix}2\\2\end{bmatrix}
 \]</span></p>
-<ul>
-<li>existence: yes</li>
-<li>uniqueness: no</li>
-<li>information: insufficient</li>
-</ul>
 </div></div>
 <div class="key-point">
 <p>An <span class="alert">ill-posed problem</span> does not determine a unique, stable answer</p>
 <p>Here uniqueness fails</p>
 </div>
-<p>One remedy: add a selection rule—e.g., the <span class="alert">smallest-norm</span> solution: <span class="math inline">\(\displaystyle\vct{x}_\star
-=\argmin_{[\,1\;1\,]\vct{x}=4}\lVert\vct{x}\rVert_2
-=\begin{bmatrix}2\\2\end{bmatrix}\)</span></p>
 </section>
 <section id="almost-parallel-almost-unknowable" class="slide level2">
 <h2>Almost parallel, almost unknowable</h2>
@@ -1670,17 +1662,19 @@ Dates mark representative introductions or inflection points; adoption overlappe
 <section id="equivalent-mathematics-unequal-computations" class="slide level2">
 <h2>Equivalent mathematics, unequal computations</h2>
 <div class="columns">
-<div class="column" style="width:52%;">
-<p>Mathematically equivalent</p>
+<div class="column" style="width:47%;">
 <p><span class="math display">\[
 \sqrt{1+x^2}-1
 =
 \frac{x^2}{\sqrt{1+x^2}+1}
 \]</span></p>
-<p>For very small <span class="math inline">\(x&gt;0\)</span>, direct subtraction combines nearly equal numbers</p>
-<p><span class="alert">Catastrophic cancellation</span> can discard significant digits</p>
-</div><div class="column" style="width:48%;">
-<p>Python double precision:</p>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<p>For very small <span class="math inline">\(x&gt;0\)</span>, subtracting nearly equal numbers can cause <span class="alert">catastrophic cancellation</span></p>
+<p>The rationalized form avoids that subtraction</p>
+</div></div>
+<p>Python double precision</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1707,8 +1701,6 @@ Dates mark representative introductions or inflection points; adoption overlappe
 </tr>
 </tbody>
 </table>
-<p>The rationalized form avoids the subtraction</p>
-</div></div>
 <div class="key-point">
 <p>Numerical <span class="alert">instability</span> is avoidable error introduced or amplified by the computational method</p>
 </div>
@@ -1940,6 +1932,7 @@ Dates mark representative introductions or inflection points; adoption overlappe
 <li><a href="#/too-little-information-many-answers">Ill-posed problem</a></li>
 <li><a href="03-matrix-structure-and-transformations.html#a-matrix-maps-one-coordinate-space-into-another">Image / range of a linear map</a></li>
 <li><a href="#/represent-a-network-by-an-incidence-matrix">Incidence matrix</a></li>
+<li><a href="11-special-topics.html#signs-distinguish-bowls-from-saddles">Indefinite quadratic form</a></li>
 <li><a href="09-eigenvalues-and-eigenvectors.html#a-spinning-tennis-racket">Inertia tensor</a>, <span class="math inline">\(\mat{J}\)</span></li>
 </ul>
 </div></div>
@@ -1994,6 +1987,7 @@ Dates mark representative introductions or inflection points; adoption overlappe
 <li><a href="01-systems-and-matrices.html#each-equation-is-one-dot-product">Matrix–vector multiplication</a>, <span class="math inline">\(\mat{A}\vct{x}\)</span></li>
 <li><a href="10-inner-product-spaces.html#the-pseudoinverse-reverses-the-nonzero-stretches">Minimum-norm least-squares solution</a></li>
 <li><a href="06-general-vector-spaces.html#polynomials-in-several-variables-total-degree">Monomial</a></li>
+<li><a href="11-special-topics.html#signs-distinguish-bowls-from-saddles">Negative definite / semidefinite matrix</a></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
@@ -2004,6 +1998,7 @@ Dates mark representative introductions or inflection points; adoption overlappe
 <li><a href="06-general-vector-spaces.html#homogeneous-systems-produce-subspaces">Null space</a>, <span class="math inline">\(\operatorname{null}(\mat{A})\)</span></li>
 <li><a href="08-matrix-spaces-and-rank.html#rank-and-nullity-measure-different-parts-of-a-matrix">Nullity</a>, <span class="math inline">\(\dim(\operatorname{null}(\mat{A}))\)</span></li>
 <li><a href="#/equivalent-mathematics-unequal-computations">Numerical instability</a></li>
+<li><a href="02-inverses-and-invertibility.html#one-theorem-many-viewpoints">One-sided inverse</a></li>
 <li><a href="10-inner-product-spaces.html#perpendicular-vectors-split-squared-length">Orthogonal basis</a></li>
 <li><a href="08-matrix-spaces-and-rank.html#an-orthogonal-complement-contains-all-perpendicular-directions">Orthogonal complement</a>, <span class="math inline">\(W^{\perp}\)</span></li>
 <li><a href="05-euclidean-vector-spaces.html#projection-finds-the-nearest-point-on-an-affine-line">Orthogonal decomposition</a></li>
@@ -2032,6 +2027,7 @@ Dates mark representative introductions or inflection points; adoption overlappe
 <ul>
 <li><a href="01-systems-and-matrices.html#pivots-organize-elimination">Pivot variable</a></li>
 <li><a href="03-matrix-structure-and-transformations.html#a-permutation-matrix-records-row-order">PLU factorization</a>, <span class="math inline">\(\mat{A}=\mat{P}\mat{L}\mat{U}\)</span></li>
+<li><a href="08-matrix-spaces-and-rank.html#three-samples-determine-a-unique-interpolating-polynomial">Polynomial interpolation</a></li>
 <li><a href="06-general-vector-spaces.html#polynomials-form-a-vector-space">Polynomial space</a>, <span class="math inline">\(\mathbb{P}_n\)</span></li>
 <li><a href="11-special-topics.html#signs-distinguish-bowls-from-saddles">Positive definite / semidefinite matrix</a></li>
 <li><a href="11-special-topics.html#power-iteration-finds-a-dominant-direction">Power iteration</a></li>

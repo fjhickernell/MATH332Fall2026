@@ -1476,7 +1476,7 @@ c_i&amp;=\langle\vct{q}_i,\vct{v}\rangle,\qquad
 \end{gather*}\]</span></p>
 <p>The unit circle becomes an ellipse in the <span class="math inline">\(x_1x_3\)</span> plane</p>
 <div class="key-point">
-<p>The ellipse axes are the left singular vectors; their lengths are the singular values</p>
+<p>The ellipse semiaxes point along the left singular vectors and have lengths equal to the corresponding singular values</p>
 </div>
 </section>
 <section id="svd-geometry" class="slide level2">
@@ -2059,9 +2059,9 @@ p(t)=\frac13+\frac{\sqrt{12}}{12}\sqrt{12}(t-1/2)=t-1/6\\
 2\sin(2\pi kt)\sin(2\pi\ell t)
 &amp;=\cos(2\pi(k-\ell)t)-\cos(2\pi(k+\ell)t)
 \end{align*}\]</span></p>
-<p>For <span class="math inline">\(k,\ell\ge1\)</span>, integration gives zero when <span class="math inline">\(k\ne\ell\)</span>, and <span class="math inline">\(1/2\)</span> when <span class="math inline">\(k=\ell\)</span></p>
+<p>For positive integers <span class="math inline">\(k,\ell\)</span>, each left-hand side integrates to <span class="math inline">\(1\)</span> when <span class="math inline">\(k=\ell\)</span> and <span class="math inline">\(0\)</span> otherwise</p>
 <p>Sine–cosine products integrate to zero by the corresponding sine-sum identity</p>
-<p>Multiplication by <span class="math inline">\(\sqrt2\)</span> changes squared norm <span class="math inline">\(1/2\)</span> to <span class="math inline">\(1\)</span></p>
+<p>Each unscaled sine or cosine has squared norm <span class="math inline">\(1/2\)</span>. Multiplying it by <span class="math inline">\(\sqrt2\)</span> gives unit norm</p>
 </section>
 <section id="complex-inner-products-use-conjugation" class="slide level2">
 <h2>Complex inner products use conjugation</h2>
@@ -2425,7 +2425,7 @@ Decompose or factor
 <p><span class="math display">\[\begin{gather*}
   \det(\lambda\mat{I}-\mat{A})=0,\qquad
   E_\lambda=\operatorname{null}(\mat{A}-\lambda\mat{I}),\qquad
-  \text{eigenbasis exists}\iff\sum_\lambda\dim E_\lambda=n \\
+  \text{eigenbasis exists}\iff\sum_{\text{distinct }\lambda}\dim E_\lambda=n \\
   \underbrace{\mat{A}}_{n\times n}
   =\underbrace{\mat{V}}_{n\times n}\,\underbrace{\mat{D}}_{n\times n}\,\underbrace{\mat{V}^{-1}}_{n\times n},
   \qquad \mat{D}=\operatorname{diag}(\lambda_j),
@@ -2435,15 +2435,39 @@ Decompose or factor
   \end{gather*}\]</span></p></li>
 <li><p>Check the spectrum (algebraic multiplicity over <span class="math inline">\(\mathbb{C}\)</span>) <span class="math inline">\(\quad \operatorname{tr}(\mat{A})=\sum_j\lambda_j,\quad \det(\mat{A})=\prod_j\lambda_j\)</span></p></li>
 <li><p>Use Gram–Schmidt for full column rank <span class="math inline">\(\quad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{Q}}_{m\times n}\,\underbrace{\mat{R}}_{n\times n}\)</span>, <span class="math inline">\(\mat{Q}^\top\mat{Q}=\mat{I}\)</span>, <span class="math inline">\(\mat{R}\)</span> upper triangular</p></li>
-<li><p>* Factor through original pivot columns and nonzero RREF rows <span class="math inline">\(\qquad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{C}}_{m\times r}\,\underbrace{\mat{R}}_{r\times n}\)</span></p></li>
-<li><p>* Factor into singular directions and positive stretches <span class="math inline">\(\qquad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{U}_r}_{m\times r}\,\underbrace{\mat{\Sigma}_r}_{r\times r}\,\underbrace{\mat{V}_r^\top}_{r\times n}\)</span></p></li>
 </ul>
-<div class="small text-end" style="margin-top: -0.6em">* Optional topics</div>
 <aside class="notes">
-<p>In compact PLU, <span class="math inline">\(\mat{P}\)</span> restores the original row order. <span class="math inline">\(\mat{L}\)</span> has ones on its diagonal and zeros above it. <span class="math inline">\(\mat{U}\)</span> has zeros below its diagonal. Nonreal eigenvalues of a real matrix occur in conjugate pairs. Gram–Schmidt gives reduced QR for full column rank. The R in the rank factorization is the nonzero part of the RREF and has a separate role.</p>
+<p>In compact PLU, <span class="math inline">\(\mat{P}\)</span> restores the original row order. <span class="math inline">\(\mat{L}\)</span> has ones on its diagonal and zeros above it. <span class="math inline">\(\mat{U}\)</span> has zeros below its diagonal. Nonreal eigenvalues of a real matrix occur in conjugate pairs. Gram–Schmidt gives reduced QR for full column rank.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<p>For <span class="math inline">\(\mat{A}\in\reals^{m\times n}\)</span> with rank <span class="math inline">\(r\)</span>:</p>
 <ul>
-<li>The compact SVD retains the r positive singular values. Keeping the largest k terms <span class="math inline">\(\sum_{j=1}^k\sigma_j\vct{U}_j\vct{V}_j^\top\)</span> gives a best rank-at-most-k approximation in both the spectral and Frobenius norms.</li>
+<li><p>* The <a href="08-matrix-spaces-and-rank.html#rank-factorization-keeps-the-independent-columns-and-rows">rank factorization</a> uses the original pivot columns in <span class="math inline">\(\mat{C}\)</span> and the nonzero RREF rows in <span class="math inline">\(\mat{R}\)</span></p>
+<p><span class="math display">\[
+  \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{C}}_{m\times r}\,\underbrace{\mat{R}}_{r\times n}
+  \]</span></p></li>
+<li><p>* The <a href="#/singular-value-decomposition">compact SVD</a> uses the left and right singular vectors and the <span class="math inline">\(r\)</span> positive singular values</p>
+<p><span class="math display">\[
+  \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{U}_r}_{m\times r}\,\underbrace{\mat{\Sigma}_r}_{r\times r}\,\underbrace{\mat{V}_r^\top}_{r\times n}
+  \]</span></p></li>
 </ul>
+<div class="small text-end">
+<p>* Optional topics</p>
+</div>
+<aside class="notes">
+<p>Column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mat{R}\)</span> gives the coordinates of column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mat{A}\)</span> in the pivot-column basis. In the compact SVD, keeping the largest <span class="math inline">\(k\)</span> terms <span class="math inline">\(\sum_{j=1}^k\sigma_j\vct{U}_j\vct{V}_j^\top\)</span> gives a best rank-at-most-<span class="math inline">\(k\)</span> approximation in both the spectral and Frobenius norms.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
