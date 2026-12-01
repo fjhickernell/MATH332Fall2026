@@ -678,6 +678,7 @@ In this deck
 <p>Orthonormal coordinates expose fits and stretches</p>
 <p><span class="math inline">\(\mat{A}=\mat{Q}\mat{R}\qquad\mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top\)</span></p>
 </div>
+<div style="font-size: 0.9em;">
 <ul>
 <li><a href="#/inner-products-and-geometry">Inner Products and Geometry</a></li>
 <li><a href="#/orthogonality-and-projection">Orthogonality and Projection</a></li>
@@ -688,7 +689,9 @@ In this deck
 <li><a href="#/function-approximation-and-fourier-coordinates">Function Approximation and Fourier Coordinates</a></li>
 <li><a href="#/big-ideas">Big Ideas</a></li>
 <li><a href="#/course-recap">What Can We Do with Vectors and Matrices?</a></li>
+<li><a href="#/equivalences">Equivalences</a></li>
 </ul>
+</div>
 </div></div>
 </section>
 
@@ -921,7 +924,7 @@ d(\vct{u},\vct{v})=\|\vct{u}-\vct{v}\|\\
 \implies
 0=\left\langle\vct{u}_i,\sum_{j=1}^kc_j\vct{u}_j\right\rangle
 =c_i\|\vct{u}_i\|^2\\
-\|\vct{u}_i\|^2&gt;0\implies c_i=0\quad\text{for every }i
+\|\vct{u}_i\|^2&gt;0\implies c_i=0\quad\text{for every}\;i
 \end{gather*}\]</span></p>
 </section>
 <section id="projection-onto-one-direction" class="slide level2">
@@ -975,7 +978,7 @@ c=\frac{\vct{u}^\top\vct{v}}{\vct{u}^\top\vct{u}}
 \vct{p}=\operatorname{proj}_S\vct{v}=\sum_{j=1}^k\langle\vct{q}_j,\vct{v}\rangle\vct{q}_j\\
 \vct{v}=\vct{p}+\vct{r},\qquad \vct{p}\in S,\quad \vct{r}\in S^\perp
 \end{gather*}\]</span></p>
-<p>Here <span class="math inline">\(S^\perp=\{\vct{r}\in V:\langle\vct{r},\vct{s}\rangle=0\text{ for every }\vct{s}\in S\}\)</span></p>
+<p>Here <span class="math inline">\(S^\perp=\{\vct{r}\in V:\langle\vct{r},\vct{s}\rangle=0\;\text{for every}\;\vct{s}\in S\}\)</span></p>
 <p>Orthonormal coordinates require inner products instead of solving a new system</p>
 </section>
 <section class="slide level2">
@@ -985,7 +988,7 @@ c=\frac{\vct{u}^\top\vct{v}}{\vct{u}^\top\vct{u}}
 0&amp;=\left\langle\vct{q}_i,\vct{v}-\sum_jc_j\vct{q}_j\right\rangle
 =\langle\vct{q}_i,\vct{v}\rangle-c_i\\
 c_i&amp;=\langle\vct{q}_i,\vct{v}\rangle,\qquad
-\langle\vct{q}_i,\vct{r}\rangle=0\quad\text{for every }i
+\langle\vct{q}_i,\vct{r}\rangle=0\quad\text{for every}\;i
 \end{align*}\]</span></p>
 <p>Every vector in <span class="math inline">\(S\)</span> is a combination of the <span class="math inline">\(\vct{q}_i\)</span>, so <span class="math inline">\(\vct{r}\perp S\)</span> <span class="math display">\[\begin{equation*}
 \|\vct{v}-\vct{w}\|^2
@@ -2542,6 +2545,121 @@ Transform
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section></section>
+<section>
+<section id="equivalences" class="title-slide slide level1 center">
+<h1>Equivalences</h1>
+<style>
+.reveal .equivalence-chains { display: grid; justify-content: center; --list-pad: 0; }
+.reveal .equivalence-chains ul { display: block; margin: 0; padding: 0; list-style: none; }
+.reveal .equivalence-chains ul + ul { margin-top: 1em; }
+.reveal .equivalence-chains li { position: relative; padding-left: 3.1em; margin: 0.15em 0; }
+.reveal .equivalence-chains .iff { position: absolute; left: 0; }
+</style>
+<p>For <span class="math inline">\(\mat{A}\in\reals^{m\times n}\)</span> with columns <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span> and fixed <span class="math inline">\(\vct{b}\in\reals^m\)</span>, use the Euclidean inner product</p>
+<div class="equivalence-chains">
+<ul>
+<li><span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span> has <span class="alert">at least one</span> solution</li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\vct{b}\)</span> is a <span class="alert">linear combination</span> of <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\vct{b}\in\operatorname{col}(\mat{A})=\operatorname{span}\{\vct{A}_1,\ldots,\vct{A}_n\}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\vct{b}\perp\operatorname{null}(\mat{A}^\top)\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{rank}[\mat{A}\mid\vct{b}]=\operatorname{rank}(\mat{A})\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> the augmented column contains <span class="alert">no pivot</span> after elimination</li>
+</ul>
+<!-- -->
+<ul>
+<li>Given <span class="math inline">\(\mat{A}\vct{x}_p=\vct{b}\)</span>, <span class="math inline">\(\vct{x}_p\)</span> is the <span class="alert">unique</span> solution</li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{null}(\mat{A})=\{\vct{0}\}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> the columns <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span> are <span class="alert">linearly independent</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> the <span class="math inline">\(n\)</span> columns <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span> form a <span class="alert">basis</span> for <span class="math inline">\(\operatorname{col}(\mat{A})\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}\)</span> has a pivot in every column</li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{rank}(\mat{A})=n\)</span></li>
+</ul>
+</div>
+<aside class="notes">
+<p>Every solution has the form <span class="math inline">\(\vct{x}_p+\vct{z}\)</span> with <span class="math inline">\(\vct{z}\in\operatorname{null}(\mat{A})\)</span>. A nonzero null vector gives infinitely many solutions <span class="math inline">\(\vct{x}_p+t\vct{z}\)</span>, <span class="math inline">\(t\in\reals\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<p><span id="every-right-hand-side">For</span> <span class="math inline">\(\mat{A}\in\reals^{m\times n}\)</span> with columns <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span> and using the Euclidean inner product</p>
+<div class="equivalence-chains">
+<ul>
+<li><span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span> has <span class="alert">at least one</span> solution for all <span class="math inline">\(\vct{b}\in\reals^m\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{col}(\mat{A})=\operatorname{span}\{\vct{A}_1,\ldots,\vct{A}_n\}=\reals^m\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> some <span class="math inline">\(m\)</span> of the columns <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span> form a <span class="alert">basis</span> for <span class="math inline">\(\reals^m\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\vct{x}\mapsto\mat{A}\vct{x}\)</span> is onto <span class="math inline">\(\reals^m\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{null}(\mat{A}^\top)=\{\vct{0}\}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}\)</span> has a <span class="alert">pivot</span> in every row</li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{rank}(\mat{A})=m\)</span></li>
+</ul>
+<!-- -->
+<ul>
+<li><span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span> has <span class="alert">at most one</span> solution for all <span class="math inline">\(\vct{b}\in\reals^m\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\vct{x}\mapsto\mat{A}\vct{x}\)</span> is one-to-one</li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{null}(\mat{A})=\{\vct{0}\}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{rank}(\mat{A})=n\)</span></li>
+</ul>
+</div>
+<aside class="notes">
+<p>Return to the <span class="math inline">\(2\times3\)</span> matrix in Solve. Its rank is 2, so every right-hand side has a solution. The second column is twice the first, so <span class="math inline">\([-2,1,0]^\top\)</span> is a null direction and every solution lies on a line of solutions.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<p><span id="uniqueness-of-a-solution">For</span> square <span class="math inline">\(\mat{A}\in\reals^{n\times n}\)</span> with columns <span class="math inline">\(\vct{A}_1,\ldots,\vct{A}_n\)</span></p>
+<div class="equivalence-chains">
+<ul>
+<li><span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span> has <span class="alert">exactly one</span> solution for all <span class="math inline">\(\vct{b}\in\reals^n\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}\)</span> is <span class="alert">nonsingular</span> (also called <span class="alert">invertible</span>)</li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\det(\mat{A})\ne 0\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{rank}(\mat{A})=n\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\{\vct{A}_1,\ldots,\vct{A}_n\}\)</span> is a <span class="alert">basis</span> for <span class="math inline">\(\reals^n\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(0\)</span> is not an <span class="alert">eigenvalue</span> of <span class="math inline">\(\mat{A}\)</span></li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<p><span id="least-squares-equivalences">For</span> <span class="math inline">\(\mat{A}\in\reals^{m\times n}\)</span> and fixed <span class="math inline">\(\vct{b}\in\reals^m\)</span>, use the Euclidean inner product and write <span class="math inline">\(\vct{r}=\vct{b}-\mat{A}\widehat{\vct{x}}\)</span></p>
+<div class="equivalence-chains">
+<ul>
+<li><span class="math inline">\(\widehat{\vct{x}}\)</span> is a <span class="alert">least-squares solution</span> of <span class="math inline">\(\mat{A}\vct{x}=\vct{b}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\widehat{\vct{x}}\)</span> minimizes <span class="math inline">\(\|\vct{b}-\mat{A}\vct{x}\|^2\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}\widehat{\vct{x}}\)</span> is the orthogonal projection of <span class="math inline">\(\vct{b}\)</span> onto <span class="math inline">\(\operatorname{col}(\mat{A})\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\vct{r}\perp\operatorname{col}(\mat{A})\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}^\top\vct{r}=\vct{0}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}^\top\mat{A}\widehat{\vct{x}}=\mat{A}^\top\vct{b}\)</span></li>
+</ul>
+<!-- -->
+<ul>
+<li>The least-squares coefficient vector is <span class="alert">unique</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{null}(\mat{A})=\{\vct{0}\}\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\operatorname{rank}(\mat{A})=n\)</span></li>
+<li><span class="iff"><span class="math inline">\(\iff\)</span></span> <span class="math inline">\(\mat{A}^\top\mat{A}\)</span> is invertible</li>
+</ul>
+</div>
+<p>Every <span class="math inline">\(\vct{b}\)</span> has a unique fitted vector <span class="math inline">\(\mat{A}\widehat{\vct{x}}\)</span>, even when several coefficient vectors give that fit</p>
 
 </section></section>
     </div>
