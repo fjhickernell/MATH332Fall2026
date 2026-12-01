@@ -47,6 +47,7 @@ Orthonormal coordinates expose fits and stretches
 $\mat{A}=\mat{Q}\mat{R}\qquad\mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top$
 :::
 
+::: {style="font-size: 0.9em;"}
 - [Inner Products and Geometry](#inner-products-and-geometry)
 - [Orthogonality and Projection](#orthogonality-and-projection)
 - [Gram–Schmidt and QR](#gram-schmidt-and-qr)
@@ -56,6 +57,8 @@ $\mat{A}=\mat{Q}\mat{R}\qquad\mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top$
 - [Function Approximation and Fourier Coordinates](#function-approximation-and-fourier-coordinates)
 - [Big Ideas](#big-ideas)
 - [What Can We Do with Vectors and Matrices?](#course-recap)
+- [Equivalences](#equivalences)
+:::
 
 :::
 :::
@@ -291,7 +294,7 @@ For nonzero pairwise orthogonal $\vct{u}_1,\ldots,\vct{u}_k$:
 \implies
 0=\left\langle\vct{u}_i,\sum_{j=1}^kc_j\vct{u}_j\right\rangle
 =c_i\|\vct{u}_i\|^2\\
-\|\vct{u}_i\|^2>0\implies c_i=0\quad\text{for every }i
+\|\vct{u}_i\|^2>0\implies c_i=0\quad\text{for every}\;i
 \end{gather*}
 
 
@@ -366,7 +369,7 @@ For any $\vct{v}\in V$, its projection onto $S$ is
 \vct{v}=\vct{p}+\vct{r},\qquad \vct{p}\in S,\quad \vct{r}\in S^\perp
 \end{gather*}
 
-Here $S^\perp=\{\vct{r}\in V:\langle\vct{r},\vct{s}\rangle=0\text{ for every }\vct{s}\in S\}$
+Here $S^\perp=\{\vct{r}\in V:\langle\vct{r},\vct{s}\rangle=0\;\text{for every}\;\vct{s}\in S\}$
 
 Orthonormal coordinates require inner products instead of solving a new system
 
@@ -379,7 +382,7 @@ For $\vct{v}\in V$, seek $\vct{p}\in S$: write $\vct{p}=\sum_jc_j\vct{q}_j$ and 
 0&=\left\langle\vct{q}_i,\vct{v}-\sum_jc_j\vct{q}_j\right\rangle
 =\langle\vct{q}_i,\vct{v}\rangle-c_i\\
 c_i&=\langle\vct{q}_i,\vct{v}\rangle,\qquad
-\langle\vct{q}_i,\vct{r}\rangle=0\quad\text{for every }i
+\langle\vct{q}_i,\vct{r}\rangle=0\quad\text{for every}\;i
 \end{align*}
 
 Every vector in $S$ is a combination of the $\vct{q}_i$, so $\vct{r}\perp S$
@@ -1887,3 +1890,103 @@ Examples include rotations, reflections, stretches and projections.
   include principal axes of quadratic forms, signal transforms and convolution,
   power iteration and PageRank, and graph Laplacians.
 :::
+
+# Equivalences {#equivalences}
+
+<style>
+.reveal .equivalence-chains { display: grid; justify-content: center; --list-pad: 0; }
+.reveal .equivalence-chains ul { display: block; margin: 0; padding: 0; list-style: none; }
+.reveal .equivalence-chains ul + ul { margin-top: 1em; }
+.reveal .equivalence-chains li { position: relative; padding-left: 3.1em; margin: 0.15em 0; }
+.reveal .equivalence-chains .iff { position: absolute; left: 0; }
+</style>
+
+
+For $\mat{A}\in\reals^{m\times n}$ with columns $\vct{A}_1,\ldots,\vct{A}_n$ and fixed $\vct{b}\in\reals^m$, use the Euclidean inner product
+
+::: {.equivalence-chains}
+- $\mat{A}\vct{x}=\vct{b}$ has [at least one]{.alert} solution
+- [$\iff$]{.iff} $\vct{b}$ is a [linear combination]{.alert} of $\vct{A}_1,\ldots,\vct{A}_n$
+- [$\iff$]{.iff} $\vct{b}\in\operatorname{col}(\mat{A})=\operatorname{span}\{\vct{A}_1,\ldots,\vct{A}_n\}$
+- [$\iff$]{.iff} $\vct{b}\perp\operatorname{null}(\mat{A}^\top)$
+- [$\iff$]{.iff} $\operatorname{rank}[\mat{A}\mid\vct{b}]=\operatorname{rank}(\mat{A})$
+- [$\iff$]{.iff} the augmented column contains [no pivot]{.alert} after elimination
+
+<!-- -->
+
+- Given $\mat{A}\vct{x}_p=\vct{b}$, $\vct{x}_p$ is the [unique]{.alert} solution
+- [$\iff$]{.iff} $\operatorname{null}(\mat{A})=\{\vct{0}\}$
+- [$\iff$]{.iff} the columns $\vct{A}_1,\ldots,\vct{A}_n$ are [linearly independent]{.alert}
+- [$\iff$]{.iff} the $n$ columns $\vct{A}_1,\ldots,\vct{A}_n$ form a [basis]{.alert} for $\operatorname{col}(\mat{A})$
+- [$\iff$]{.iff} $\mat{A}$ has a pivot in every column
+- [$\iff$]{.iff} $\operatorname{rank}(\mat{A})=n$
+:::
+
+
+::: {.notes}
+Every solution has the form $\vct{x}_p+\vct{z}$ with $\vct{z}\in\operatorname{null}(\mat{A})$.
+A nonzero null vector gives infinitely many solutions $\vct{x}_p+t\vct{z}$, $t\in\reals$.
+:::
+
+---
+
+[For]{#every-right-hand-side} $\mat{A}\in\reals^{m\times n}$  with columns $\vct{A}_1,\ldots,\vct{A}_n$ and using the Euclidean inner product
+
+::: {.equivalence-chains}
+- $\mat{A}\vct{x}=\vct{b}$ has [at least one]{.alert} solution for all $\vct{b}\in\reals^m$
+- [$\iff$]{.iff} $\operatorname{col}(\mat{A})=\operatorname{span}\{\vct{A}_1,\ldots,\vct{A}_n\}=\reals^m$
+- [$\iff$]{.iff} some $m$ of the columns $\vct{A}_1,\ldots,\vct{A}_n$ form a [basis]{.alert} for $\reals^m$
+- [$\iff$]{.iff} $\vct{x}\mapsto\mat{A}\vct{x}$ is onto $\reals^m$
+- [$\iff$]{.iff} $\operatorname{null}(\mat{A}^\top)=\{\vct{0}\}$
+- [$\iff$]{.iff} $\mat{A}$ has a [pivot]{.alert} in every row
+- [$\iff$]{.iff} $\operatorname{rank}(\mat{A})=m$
+
+<!-- -->
+
+- $\mat{A}\vct{x}=\vct{b}$ has [at most one]{.alert} solution for all $\vct{b}\in\reals^m$
+- [$\iff$]{.iff} $\vct{x}\mapsto\mat{A}\vct{x}$ is one-to-one
+- [$\iff$]{.iff} $\operatorname{null}(\mat{A})=\{\vct{0}\}$
+- [$\iff$]{.iff} $\operatorname{rank}(\mat{A})=n$
+:::
+
+::: {.notes}
+Return to the $2\times3$ matrix in Solve. Its rank is 2, so every
+right-hand side has a solution. The second column is twice the first,
+so $[-2,1,0]^\top$ is a null direction and every solution lies on a
+line of solutions.
+:::
+
+---
+
+[For]{#uniqueness-of-a-solution} square $\mat{A}\in\reals^{n\times n}$  with columns $\vct{A}_1,\ldots,\vct{A}_n$
+
+::: {.equivalence-chains}
+- $\mat{A}\vct{x}=\vct{b}$ has [exactly one]{.alert} solution for all $\vct{b}\in\reals^n$
+- [$\iff$]{.iff} $\mat{A}$ is [nonsingular]{.alert} (also called [invertible]{.alert})
+- [$\iff$]{.iff} $\det(\mat{A})\ne 0$
+- [$\iff$]{.iff} $\operatorname{rank}(\mat{A})=n$
+- [$\iff$]{.iff} $\{\vct{A}_1,\ldots,\vct{A}_n\}$ is a [basis]{.alert} for $\reals^n$
+- [$\iff$]{.iff} $0$ is not an [eigenvalue]{.alert} of $\mat{A}$
+:::
+
+---
+
+[For]{#least-squares-equivalences} $\mat{A}\in\reals^{m\times n}$ and fixed $\vct{b}\in\reals^m$, use the Euclidean inner product and write $\vct{r}=\vct{b}-\mat{A}\widehat{\vct{x}}$
+
+::: {.equivalence-chains}
+- $\widehat{\vct{x}}$ is a [least-squares solution]{.alert} of $\mat{A}\vct{x}=\vct{b}$
+- [$\iff$]{.iff} $\widehat{\vct{x}}$ minimizes $\|\vct{b}-\mat{A}\vct{x}\|^2$
+- [$\iff$]{.iff} $\mat{A}\widehat{\vct{x}}$ is the orthogonal projection of $\vct{b}$ onto $\operatorname{col}(\mat{A})$
+- [$\iff$]{.iff} $\vct{r}\perp\operatorname{col}(\mat{A})$
+- [$\iff$]{.iff} $\mat{A}^\top\vct{r}=\vct{0}$
+- [$\iff$]{.iff} $\mat{A}^\top\mat{A}\widehat{\vct{x}}=\mat{A}^\top\vct{b}$
+
+<!-- -->
+
+- The least-squares coefficient vector is [unique]{.alert}
+- [$\iff$]{.iff} $\operatorname{null}(\mat{A})=\{\vct{0}\}$
+- [$\iff$]{.iff} $\operatorname{rank}(\mat{A})=n$
+- [$\iff$]{.iff} $\mat{A}^\top\mat{A}$ is invertible
+:::
+
+Every $\vct{b}$ has a unique fitted vector $\mat{A}\widehat{\vct{x}}$, even when several coefficient vectors give that fit

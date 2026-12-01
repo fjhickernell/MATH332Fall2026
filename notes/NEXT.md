@@ -6,7 +6,10 @@ Review the revised [course recap](../slides/10-inner-product-spaces.qmd#course-r
 in Inner Product Spaces before showing it on December 1. Solve includes the
 $2\times3$ pivot example and continues with least squares using QR and optional
 SVD. Represent starts with general vector spaces and then develops matrix-space
-identities. The recap also reviews basic matrix operations.
+identities. The recap also reviews basic matrix operations. Its new
+[Equivalences section](../slides/10-inner-product-spaces.qmd#equivalences)
+covers exact solutions for a fixed right-hand side and for every right-hand
+side, square-matrix invertibility, and uniqueness of least-squares coefficients.
 Take questions from the November 24 recording, then work through the
 [three-observation line fit](../slides/10-inner-product-spaces.qmd#fit-a-line-to-three-observations)
 using QR before the quiz. Finish the calculation and verify the residual.
