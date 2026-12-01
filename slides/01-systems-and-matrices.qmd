@@ -505,9 +505,9 @@ The dot product defines the [Euclidean norm]{.alert} and measures alignment:
   &= \lVert\vct{a}\rVert\,\lVert\vct{x}\rVert\cos(\theta)
 \end{align*}
 
-- $\vct{a}^{\top}\vct{x}>0$ — acute angle
-- $\vct{a}^{\top}\vct{x}=0$ — right angle
-- $\vct{a}^{\top}\vct{x}<0$ — obtuse angle
+- $\vct{a}^{\top}\vct{x}>0$ — $0\le\theta<\pi/2$ (zero or acute angle)
+- $\vct{a}^{\top}\vct{x}=0$ — $\theta=\pi/2$ (right angle)
+- $\vct{a}^{\top}\vct{x}<0$ — $\pi/2<\theta\le\pi$ (obtuse or straight angle)
 
 ::: {.key-point}
 Two vectors are [orthogonal]{.alert} when $\vct{a}^{\top}\vct{x}=0$
@@ -795,8 +795,7 @@ $$
 $$
 
 ::: {.key-point}
-Given $\vct{b}$, solve $\mat{A}\vct{x}=\vct{b}$ for column weights that add
-up to $\vct{b}$
+Solving $\mat{A}\vct{x}=\vct{b}$ means finding weights so the weighted columns add up to $\vct{b}$
 :::
 
 ## Matrix–matrix multiplication collects dot products {#matrix-matrix-multiplication-collects-dot-products}

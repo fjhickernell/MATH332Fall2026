@@ -243,11 +243,11 @@ sampled pixel values
 :::
 
 ::: {.column width="40%"}
-Choose an order; read off brightness
+Read the brightness values row by row
 
 $$
 \vct{x}=\begin{bmatrix}
-17&51&221&238&34&119&\cdots&17
+17&51&221&\cdots&17
 \end{bmatrix}^{\mathsf T}
 $$
 
@@ -460,7 +460,7 @@ three linear stages in right-to-left order.
 
 ::: {.columns}
 ::: {.column width="48%"}
-<svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Three constraint lines meeting at the point 3 comma 3"><path d="M40 260H490M40 260V20" stroke="#555" stroke-width="3"/><path d="M40 55L460 245" stroke="#007acc" stroke-width="5"/><path d="M90 260L390 54" stroke="#f39c34" stroke-width="5"/><path d="M250 20V260" stroke="#0f8b8d" stroke-width="5"/><circle cx="250" cy="150" r="10" fill="#c62828"/><text x="267" y="143" font-size="24">(3,3)</text></svg>
+<svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Three constraint lines meeting at the point 3 comma 3"><path d="M40 260H490M40 260V20" stroke="#555" stroke-width="3"/><path d="M40 40L460 260" stroke="#007acc" stroke-width="5"/><path d="M145 260L355 40" stroke="#f39c34" stroke-width="5"/><path d="M250 20V260" stroke="#0f8b8d" stroke-width="5"/><circle cx="250" cy="150" r="10" fill="#c62828"/><text x="267" y="143" font-size="24">(3,3)</text></svg>
 :::
 ::: {.column width="52%"}
 Three sensors; unknown location $(x,y)$
@@ -505,7 +505,7 @@ So $\mat{A}\vct{x}=\vct{b}$ has no exact solution
 
 $$
 \hvx
-=\argmin_{\vct{x}}\;\lVert\vct{b}-\mat{A}\vct{x}\rVert^2
+\in\argmin_{\vct{x}}\;\lVert\vct{b}-\mat{A}\vct{x}\rVert^2
 $$
 :::
 :::
@@ -593,17 +593,14 @@ $$
 \begin{bmatrix}1&1\end{bmatrix}\vct{x}=4
 $$
 
-Many solutions
+Infinitely many solutions, including $(0,4)$, $(1,3)$ and $(3,1)$
+
+Choose the [smallest-norm]{.alert} solution
 
 $$
-\vct{x}=\begin{bmatrix}0\\4\end{bmatrix},
-\begin{bmatrix}1\\3\end{bmatrix},
-\begin{bmatrix}3\\1\end{bmatrix},\ldots
+\vct{x}_\star=\argmin_{x_1+x_2=4}\lVert\vct{x}\rVert_2
+=\begin{bmatrix}2\\2\end{bmatrix}
 $$
-
-- existence: yes
-- uniqueness: no
-- information: insufficient
 :::
 :::
 
@@ -612,11 +609,6 @@ An [ill-posed problem]{.alert} does not determine a unique, stable answer
 
 Here uniqueness fails
 :::
-
-One remedy: add a selection rule—e.g., the [smallest-norm]{.alert}
-solution: $\displaystyle\vct{x}_\star
-=\argmin_{[\,1\;1\,]\vct{x}=4}\lVert\vct{x}\rVert_2
-=\begin{bmatrix}2\\2\end{bmatrix}$
 
 ## Almost parallel, almost unknowable
 
@@ -640,8 +632,7 @@ A tiny change in the data can cause a large change in the solution
 ## Equivalent mathematics, unequal computations
 
 ::: {.columns}
-::: {.column width="52%"}
-Mathematically equivalent
+::: {.column width="47%"}
 
 $$
 \sqrt{1+x^2}-1
@@ -649,13 +640,19 @@ $$
 \frac{x^2}{\sqrt{1+x^2}+1}
 $$
 
-For very small $x>0$, direct subtraction combines nearly equal numbers
-
-[Catastrophic cancellation]{.alert} can discard significant digits
 :::
 
-::: {.column width="48%"}
-Python double precision:
+::: {.column width="6%"}
+:::
+
+::: {.column width="47%"}
+For very small $x>0$, subtracting nearly equal numbers can cause [catastrophic cancellation]{.alert}
+
+The rationalized form avoids that subtraction
+:::
+:::
+
+Python double precision
 
 ```{python}
 #| echo: false
@@ -672,10 +669,6 @@ print("|---:|---:|---:|")
 for x_i, direct_i, rationalized_i in zip(x, direct, rationalized):
     print(f"| ${x_i:.4E}$ | ${direct_i:.4E}$ | ${rationalized_i:.4E}$ |")
 ```
-
-The rationalized form avoids the subtraction
-:::
-:::
 
 ::: {.key-point}
 Numerical [instability]{.alert} is avoidable error introduced or amplified by the computational method
@@ -907,6 +900,7 @@ Use this cumulative alphabetical index to revisit the first substantial treatmen
 - [Ill-posed problem](#too-little-information-many-answers)
 - [Image / range of a linear map]({{< meta decks.d03.file >}}#a-matrix-maps-one-coordinate-space-into-another)
 - [Incidence matrix](#represent-a-network-by-an-incidence-matrix)
+- [Indefinite quadratic form]({{< meta decks.d11.file >}}#signs-distinguish-bowls-from-saddles)
 - [Inertia tensor]({{< meta decks.d09.file >}}#a-spinning-tennis-racket), $\mat{J}$
 :::
 
@@ -963,6 +957,7 @@ Use this cumulative alphabetical index to revisit the first substantial treatmen
 - [Matrix–vector multiplication]({{< meta decks.d01.file >}}#each-equation-is-one-dot-product), $\mat{A}\vct{x}$
 - [Minimum-norm least-squares solution]({{< meta decks.d10.file >}}#the-pseudoinverse-reverses-the-nonzero-stretches)
 - [Monomial]({{< meta decks.d06.file >}}#polynomials-in-several-variables-total-degree)
+- [Negative definite / semidefinite matrix]({{< meta decks.d11.file >}}#signs-distinguish-bowls-from-saddles)
 :::
 
 ::: {.column width="50%"}
@@ -973,6 +968,7 @@ Use this cumulative alphabetical index to revisit the first substantial treatmen
 - [Null space]({{< meta decks.d06.file >}}#homogeneous-systems-produce-subspaces), $\operatorname{null}(\mat{A})$
 - [Nullity]({{< meta decks.d08.file >}}#rank-and-nullity-measure-different-parts-of-a-matrix), $\dim(\operatorname{null}(\mat{A}))$
 - [Numerical instability](#equivalent-mathematics-unequal-computations)
+- [One-sided inverse]({{< meta decks.d02.file >}}#one-theorem-many-viewpoints)
 - [Orthogonal basis]({{< meta decks.d10.file >}}#perpendicular-vectors-split-squared-length)
 - [Orthogonal complement]({{< meta decks.d08.file >}}#an-orthogonal-complement-contains-all-perpendicular-directions), $W^{\perp}$
 - [Orthogonal decomposition]({{< meta decks.d05.file >}}#projection-finds-the-nearest-point-on-an-affine-line)
@@ -1002,6 +998,7 @@ Use this cumulative alphabetical index to revisit the first substantial treatmen
 ::: {.column width="50%"}
 - [Pivot variable]({{< meta decks.d01.file >}}#pivots-organize-elimination)
 - [PLU factorization]({{< meta decks.d03.file >}}#a-permutation-matrix-records-row-order), $\mat{A}=\mat{P}\mat{L}\mat{U}$
+- [Polynomial interpolation]({{< meta decks.d08.file >}}#three-samples-determine-a-unique-interpolating-polynomial)
 - [Polynomial space]({{< meta decks.d06.file >}}#polynomials-form-a-vector-space), $\mathbb{P}_n$
 - [Positive definite / semidefinite matrix]({{< meta decks.d11.file >}}#signs-distinguish-bowls-from-saddles)
 - [Power iteration]({{< meta decks.d11.file >}}#power-iteration-finds-a-dominant-direction)

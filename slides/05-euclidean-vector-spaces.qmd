@@ -286,26 +286,20 @@ develops the null space as a subspace
 
 ## Nonhomogeneous systems translate those directions {#nonhomogeneous-systems-translate-those-directions}
 
-Suppose $\vct{x}_p$ is the coordinate column of one solution point of
+Fix one solution point with coordinate column $\vct{x}_p$, so $\mat{A}\vct{x}_p=\vct{b}$
+
+For any solution $\vct{x}$, its displacement from $\vct{x}_p$ is homogeneous
 
 $$
-\mat{A}\vct{x}=\vct{b}
-$$
-
-Every solution has the form
-
-$$
-\vct{x}=\vct{x}_p+\vct{z},
+\vct{z}=\vct{x}-\vct{x}_p,
 \qquad
-\mat{A}\vct{z}=\vct{0}
+\mat{A}\vct{z}=\mat{A}\vct{x}-\mat{A}\vct{x}_p=\vct{0}
 $$
 
-Conversely, the difference between any two solutions is homogeneous:
+Conversely, every $\vct{z}\in\operatorname{null}(\mat{A})$ gives a solution
 
 $$
-\mat{A}\vct{x}_1=\mat{A}\vct{x}_2=\vct{b}
-\quad\Longrightarrow\quad
-\mat{A}(\vct{x}_1-\vct{x}_2)=\vct{0}
+\mat{A}(\vct{x}_p+\vct{z})=\mat{A}\vct{x}_p+\mat{A}\vct{z}=\vct{b}
 $$
 
 ::: {.key-point}

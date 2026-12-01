@@ -2308,10 +2308,11 @@ The displayed calculation concerns real eigenvectors and eigenvalues. The
 spectral theorem on the next slide supplies their existence for all real
 symmetric matrices. For a general nonsymmetric matrix, distinct eigenvalues
 still imply independence but do not imply perpendicular eigenvectors: B in
-the earlier exercise has eigenvectors [1,0]^T and [1,-2]^T. In a repeated
-eigenspace every linear combination remains an eigenvector; therefore
-Gram-Schmidt within that eigenspace, introduced in Inner Products, can
-choose an orthonormal basis without changing the eigenvalue.
+the earlier exercise has eigenvectors [1,0]^T and [1,-2]^T. Every linear
+combination of vectors in the same eigenspace stays in that eigenspace.
+Each nonzero combination is an eigenvector with the same eigenvalue.
+Applying Gram–Schmidt to a basis of a repeated eigenspace therefore gives
+an orthonormal basis of eigenvectors.
 :::
 
 ## The spectral theorem supplies an orthonormal eigenbasis {#the-spectral-theorem-supplies-an-orthonormal-eigenbasis}

@@ -477,7 +477,16 @@ For a square $n\times n$ matrix $\mat{A}$, these statements are equivalent:
 :::
 
 ::: {.key-point}
-Algebraic, computational, and geometric views of [reversibility]{.alert}
+For square $\mat{A}$, a [one-sided inverse]{.alert} suffices
+
+- $\mat{B}\mat{A}=\mat{I}$ — if $\mat{A}\vct{x}=\vct{0}$, then $\vct{x}=\mat{B}(\mat{A}\vct{x})=\vct{0}$
+- $\mat{A}\mat{C}=\mat{I}$ — $\vct{x}=\mat{C}\vct{b}$ solves $\mat{A}\vct{x}=\vct{b}$ for every $\vct{b}$
+:::
+
+::: {.notes}
+A left inverse gives a trivial homogeneous solution set, so every column has
+a pivot. A right inverse makes every right-hand side attainable, so every row
+has a pivot. Either way, a square matrix has all $n$ pivots and is invertible.
 :::
 
 ## Reversible versus information-losing

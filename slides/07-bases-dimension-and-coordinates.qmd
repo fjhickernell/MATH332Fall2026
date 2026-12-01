@@ -2687,7 +2687,7 @@ $$
 - [When columns are independent]{.alert}: the ordered columns form a basis of $W$; $\widehat{\vct{\beta}}$ gives the fitted response's coordinates
 
 ::: {.key-point}
-Regression uses the response $\vct{y}$ to choose the weights $\widehat{\vct{\beta}}$
+For a fixed $\mat{X}$, the response $\vct{y}$ determines the closest fit $\widehat{\vct{y}}$
 
 Independent explanatory columns give [unique]{.alert} weights
 :::
@@ -2696,16 +2696,18 @@ Independent explanatory columns give [unique]{.alert} weights
 
 ::: {.notes}
 Ordinary unweighted least squares uses Euclidean distance in response space
-R^m. A response vector collects all m observed responses; a feature column
-collects one feature's values at those same observations. The columns span
-the column space, which may be much smaller than R^m. Full column rank
-requires m >= n. Full row rank alone does not give unique coefficients.
-Dependent columns still yield a unique Euclidean projection but allow
-different coefficient lists for it. The response y determines the fitted
-weights beta; this is the distinction from PCA, which chooses directions
-from X without using a response. We preview rank as the number of independent
-columns; Matrix Spaces and Rank develops it formally. Leave normal equations
-and projection formulas to Inner Products.
+$\reals^m$. A response vector collects all $m$ observed responses. A feature
+column collects one feature's values at those same observations. The columns span
+the column space, which may be much smaller than $\reals^m$. For fixed
+$\mat{X}$, the response $\vct{y}$ determines a unique fitted vector, its
+Euclidean projection onto the column space. The weights are unique exactly
+when the columns of $\mat{X}$ are independent (full column rank), which
+requires $m\ge n$. With dependent columns, different weights give the same
+fit, even if the matrix has full row rank. PCA chooses directions using
+$\mat{X}$ alone. The rank of $\mat{X}$ is
+the maximum number of linearly independent columns. Matrix Spaces and Rank
+develops rank formally. Leave normal equations and projection formulas to
+Inner Products.
 :::
 
 ---
@@ -2978,8 +2980,8 @@ Here any one of the four vectors can be lost without losing the span
 ::: {.notes}
 Keep this as a brief preview, not a development of frame theory. In a
 finite-dimensional inner product space, a finite spanning list satisfies the
-frame bounds and is a frame. In infinite dimensions, spanning alone does not
-suffice. The word frame does not require redundancy: a basis is also a frame.
+frame bounds, so every basis of that space is also a frame. In infinite
+dimensions, spanning alone does not guarantee the frame bounds.
 For a redundant frame, a reconstruction rule can select one coefficient list
 (for example the minimum-norm list), even though the representation equation
 alone has many solutions. Inner products and norms come later in the course.

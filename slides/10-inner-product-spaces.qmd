@@ -860,7 +860,7 @@ Singular values measure stretches, not signed eigenvalues
 The unit circle becomes an ellipse in the $x_1x_3$ plane
 
 ::: {.key-point}
-The ellipse axes are the left singular vectors; their lengths are the singular values
+The ellipse semiaxes point along the left singular vectors and have lengths equal to the corresponding singular values
 :::
 
 
@@ -1412,11 +1412,11 @@ $\int_0^1\cos(2\pi ht)\,\dif t=\int_0^1\sin(2\pi ht)\,\dif t=0$
 &=\cos(2\pi(k-\ell)t)-\cos(2\pi(k+\ell)t)
 \end{align*}
 
-For $k,\ell\ge1$, integration gives zero when $k\ne\ell$, and $1/2$ when $k=\ell$
+For positive integers $k,\ell$, each left-hand side integrates to $1$ when $k=\ell$ and $0$ otherwise
 
 Sine–cosine products integrate to zero by the corresponding sine-sum identity
 
-Multiplication by $\sqrt2$ changes squared norm $1/2$ to $1$
+Each unscaled sine or cosine has squared norm $1/2$. Multiplying it by $\sqrt2$ gives unit norm
 
 
 ## Complex inner products use conjugation {#complex-inner-products-use-conjugation}
@@ -1767,7 +1767,7 @@ See [principal directions]({{< meta decks.d08.file >}}#pca-separates-sample-vari
     \begin{gather*}
     \det(\lambda\mat{I}-\mat{A})=0,\qquad
     E_\lambda=\operatorname{null}(\mat{A}-\lambda\mat{I}),\qquad
-    \text{eigenbasis exists}\iff\sum_\lambda\dim E_\lambda=n \\
+    \text{eigenbasis exists}\iff\sum_{\text{distinct }\lambda}\dim E_\lambda=n \\
     \underbrace{\mat{A}}_{n\times n}
     =\underbrace{\mat{V}}_{n\times n}\,\underbrace{\mat{D}}_{n\times n}\,\underbrace{\mat{V}^{-1}}_{n\times n},
     \qquad \mat{D}=\operatorname{diag}(\lambda_j),
@@ -1781,25 +1781,39 @@ See [principal directions]({{< meta decks.d08.file >}}#pca-separates-sample-vari
 - Use Gram–Schmidt for full column rank
   $\quad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{Q}}_{m\times n}\,\underbrace{\mat{R}}_{n\times n}$,
   $\mat{Q}^\top\mat{Q}=\mat{I}$, $\mat{R}$ upper triangular
-- \* Factor through original pivot columns and nonzero RREF rows
-  $\qquad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{C}}_{m\times r}\,\underbrace{\mat{R}}_{r\times n}$
-- \* Factor into singular directions and positive stretches
-  $\qquad \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{U}_r}_{m\times r}\,\underbrace{\mat{\Sigma}_r}_{r\times r}\,\underbrace{\mat{V}_r^\top}_{r\times n}$
-
-```{=html}
-<div class="small text-end" style="margin-top: -0.6em">* Optional topics</div>
-```
 
 ::: {.notes}
 In compact PLU, $\mat{P}$ restores the original row order. $\mat{L}$ has ones
 on its diagonal and zeros above it. $\mat{U}$ has zeros below its diagonal.
 Nonreal eigenvalues of a real matrix occur in conjugate pairs. Gram–Schmidt
-gives reduced QR for full column rank. The R in the rank factorization is the
-nonzero part of the RREF and has a separate role.
+gives reduced QR for full column rank.
+:::
 
-* The compact SVD retains the r positive singular values. Keeping the largest
-  k terms $\sum_{j=1}^k\sigma_j\vct{U}_j\vct{V}_j^\top$ gives a best rank-at-most-k
-  approximation in both the spectral and Frobenius norms.
+---
+
+For $\mat{A}\in\reals^{m\times n}$ with rank $r$:
+
+- \* The [rank factorization]({{< meta decks.d08.file >}}#rank-factorization-keeps-the-independent-columns-and-rows) uses the original pivot columns in $\mat{C}$ and the nonzero RREF rows in $\mat{R}$
+
+    $$
+    \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{C}}_{m\times r}\,\underbrace{\mat{R}}_{r\times n}
+    $$
+
+- \* The [compact SVD](#singular-value-decomposition) uses the left and right singular vectors and the $r$ positive singular values
+
+    $$
+    \underbrace{\mat{A}}_{m\times n}=\underbrace{\mat{U}_r}_{m\times r}\,\underbrace{\mat{\Sigma}_r}_{r\times r}\,\underbrace{\mat{V}_r^\top}_{r\times n}
+    $$
+
+::: {.small .text-end}
+\* Optional topics
+:::
+
+::: {.notes}
+Column $j$ of $\mat{R}$ gives the coordinates of column $j$ of $\mat{A}$
+in the pivot-column basis. In the compact SVD, keeping the largest
+$k$ terms $\sum_{j=1}^k\sigma_j\vct{U}_j\vct{V}_j^\top$ gives a best rank-at-most-$k$
+approximation in both the spectral and Frobenius norms.
 :::
 
 ---

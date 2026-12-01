@@ -1025,8 +1025,9 @@ $T(a\vct{u}+b\vct{v})=aT(\vct{u})+bT(\vct{v})$
 Matrix multiplication has this property because it distributes over vector
 addition and commutes with scalar multiplication.
 
-Optional contrast: a translation $\vct{x}\mapsto\mat{A}\vct{x}+\vct{b}$ is
-not linear unless $\vct{b}=\vct{0}$ because it moves the origin.
+The affine map $\vct{x}\mapsto\mat{A}\vct{x}+\vct{b}$ sends the origin to
+$\vct{b}$, so it is linear exactly when $\vct{b}=\vct{0}$. When
+$\mat{A}=\mat{I}$, the map is a translation by $\vct{b}$.
 :::
 
 ## Basis images determine the whole transformation {#standard-basis-vectors-reveal-every-column}

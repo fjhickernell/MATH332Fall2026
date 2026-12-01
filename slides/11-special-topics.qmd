@@ -135,17 +135,24 @@ Eigenvectors give the axes; eigenvalues set the quadratic scale
 
 ## Signs distinguish bowls from saddles {#signs-distinguish-bowls-from-saddles}
 
-For symmetric $\mat{A}$:
+For real symmetric $\mat{A}$, write $q(\vct{x})=\vct{x}^\top\mat{A}\vct{x}$
 
-| Eigenvalues | Quadratic form $\vct{x}^\top\mat{A}\vct{x}$ |
-|---|---|
-| All positive | positive definite: positive for every $\vct{x}\ne\vct{0}$ |
-| All nonnegative | positive semidefinite: never negative |
-| Positive and negative | indefinite: changes sign |
+| Eigenvalues | Classification | $q(\vct{x})$ for $\vct{x}\ne\vct{0}$ |
+|---|---|---|
+| All positive | Positive definite | Always positive |
+| All nonnegative | Positive semidefinite | Always $\ge 0$ |
+| All negative | Negative definite | Always negative |
+| All nonpositive | Negative semidefinite | Always $\le 0$ |
+| Both signs occur | Indefinite | Takes both signs |
+| All zero | Both positive and negative semidefinite | Always zero |
 
-Least-squares curvature: $\mat{A}^\top\mat{A}$
+Least squares has positive semidefinite curvature $\mat{B}^\top\mat{B}$ for a design matrix $\mat{B}$. Ridge adds $\lambda\mat{I}$ with $\lambda>0$ to make it positive definite
 
-Ridge curvature: $\mat{A}^\top\mat{A}+\lambda\mat{I}$, positive definite for $\lambda>0$
+::: {.notes}
+The semidefinite classes include the definite forms of the same sign.
+Their intersection consists of the zero form. In principal-axis coordinates,
+testing $q$ along each eigenvector reveals the sign of its eigenvalue.
+:::
 
 
 ## Practice finding the principal directions {#practice-finding-the-principal-directions}
@@ -288,7 +295,7 @@ Choose a nonzero $\vct{x}_0$ and repeat
 \vct{x}_{k+1}=\frac{\mat{A}\vct{x}_k}{\|\mat{A}\vct{x}_k\|}
 \end{equation*}
 
-For a real diagonalizable matrix with $|\lambda_1|>|\lambda_2|$ and a nonzero dominant component:
+Suppose $\mat{A}$ has a real eigenbasis with $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$ and $\vct{x}_0$ has a nonzero coefficient along the first eigenvector
 
 - Direction approaches the dominant eigenspace
 - Typical asymptotic factor: $|\lambda_2/\lambda_1|$

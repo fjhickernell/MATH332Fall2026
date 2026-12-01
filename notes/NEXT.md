@@ -6,7 +6,9 @@ Review the revised [course recap](../slides/10-inner-product-spaces.qmd#course-r
 in Inner Product Spaces before showing it on December 1. Solve includes the
 $2\times3$ pivot example and continues with least squares using QR and optional
 SVD. Represent starts with general vector spaces and then develops matrix-space
-identities. The recap also reviews basic matrix operations. Its new
+identities. In “Decompose or factor,” the rank factorization and compact SVD
+now share an optional continuation after QR. The recap also reviews basic
+matrix operations. Its
 [Equivalences section](../slides/10-inner-product-spaces.qmd#equivalences)
 covers exact solutions for a fixed right-hand side and for every right-hand
 side, square-matrix invertibility, and uniqueness of least-squares coefficients.

@@ -873,7 +873,7 @@ $$
 |---|---|
 | $\operatorname{col}(\mat{A})=\reals^2$ | Every screen position is attainable |
 | $\operatorname{null}(\mat{A})=\operatorname{span}\{[0,0,1]^\top\}$ | Changing depth leaves the image unchanged |
-| $\operatorname{row}(\mat{A})=\{[a,b,0]^\top\}$ | Exactly the quantities $ax_1+bx_2$ can be recovered |
+| $\operatorname{row}(\mat{A})=\{[a,b,0]^\top\}$ | The recoverable [linear quantities]{.alert} are exactly $ax_1+bx_2$ |
 | $\operatorname{null}(\mat{A}^\top)=\{\vct{0}\}$ | No nontrivial linear restriction on screen positions |
 
 ::: {.key-point}
@@ -1583,7 +1583,7 @@ null, row, and left null, respectively.
 Preview: Anton §§8.1 and 8.4
 
 - [A basis turns an abstract problem into a matrix problem](#a-basis-turns-an-abstract-problem-into-a-matrix-problem)
-- [Example: differentiation is a matrix](#worked-example-differentiation-is-a-matrix)
+- [Matrices for polynomial differentiation and evaluation](#worked-example-differentiation-is-a-matrix)
 - [A well-chosen basis can simplify an operator](#a-well-chosen-basis-can-simplify-an-operator)
 
 ## A basis turns an abstract problem into a matrix problem {#a-basis-turns-an-abstract-problem-into-a-matrix-problem}
@@ -1616,7 +1616,7 @@ Rank–nullity describes linear maps, including maps of polynomials and function
 
 ---
 
-## Example: differentiation is a matrix {#worked-example-differentiation-is-a-matrix}
+## Matrices for polynomial differentiation and evaluation {#worked-example-differentiation-is-a-matrix}
 
 Let $D:\mathbb{P}_2\to\mathbb{P}_1$ send $p$ to $p'$
 
@@ -1687,6 +1687,42 @@ vectors (0,-s,s)^T: the corresponding polynomials are s(t^2-t).
 The rank is two and nullity one. Adding any multiple of t^2-t leaves both
 sampled values unchanged. T preserves linear combinations by pointwise
 evaluation.
+:::
+
+---
+
+### Three samples determine a unique interpolating polynomial {#three-samples-determine-a-unique-interpolating-polynomial}
+
+Find $p(t)=a+bt+ct^2$ with $p(0)=y_0$, $p(1)=y_1$ and $p(2)=y_2$
+
+Eliminate in the system for $a,b,c$
+
+$$
+\left[\begin{array}{ccc|c}
+1&0&0&y_0\\
+1&1&1&y_1\\
+1&2&4&y_2
+\end{array}\right]
+\;\longrightarrow\;
+\left[\begin{array}{ccc|c}
+1&0&0&y_0\\
+0&1&1&y_1-y_0\\
+0&0&2&y_2-2y_1+y_0
+\end{array}\right]
+$$
+
+For sample values $(1,2,7)$, back substitution gives $c=2$, $b=-1$, $a=1$, so $p(t)=1-t+2t^2$
+
+::: {.key-point}
+Three pivots guarantee [exactly one]{.alert} polynomial of degree at most two for every triple of sample values
+:::
+
+::: {.notes}
+The first row fixes the constant term. The last row fixes the quadratic
+coefficient from the second difference. The middle row then fixes the
+linear coefficient. For any three distinct nodes, uniqueness also follows
+because the difference of two interpolants would have three roots and
+degree at most two. The square evaluation map is therefore invertible.
 :::
 
 

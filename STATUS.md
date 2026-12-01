@@ -58,6 +58,9 @@ Mathematical content should be maintained only in the slides.
   Corrections, computational checks, successful website/twelve-deck renders,
   and link verification are recorded in `notes/DECK-AUDIT.md`. Visual review
   remains pending; this does not complete instructor review of the draft decks.
+- [x] Correct the December 1 findings across all twelve decks, including
+  the sensor geometry, theorem hypotheses, polynomial interpolation, and
+  quadratic-form classification. See the [December 1 audit and corrections](notes/DECK-AUDIT.md#december-1-2026--all-12-decks).
 - [x] Give every deck, including placeholders, a Course Map with consistent
   38% course-deck, 4% gutter, and 58% deck-content proportions, and emphasize
   the current deck with the established larger-link treatment.

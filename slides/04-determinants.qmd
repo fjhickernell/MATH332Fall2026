@@ -181,22 +181,22 @@ $\vct{A}_2=(b,d)^{\mathsf T}$ as the other edge
 ::: {.column width="4%"}
 :::
 ::: {.column width="53%"}
-For base length $L>0$, choose a perpendicular unit vector
+For base length $L=\sqrt{a^2+c^2}>0$, the left unit normal is
 
-\begin{align*}
-L&=\sqrt{a^2+c^2},
-&\vct{n}&=\frac1L\begin{bmatrix}-c\\a\end{bmatrix},\\
-\vct{A}_1^{\mathsf T}\vct{n}&=0,
-&\lVert\vct{n}\rVert&=1,\\[2mm]
-h\;\text{(height)}&=\abs{\vct{A}_2^{\mathsf T}\vct{n}}
-=\frac{\abs{-bc+ad}}{L}
-\end{align*}
+$$
+\vct{n}=\frac1L\begin{bmatrix}-c\\a\end{bmatrix}
+$$
+
+The height is the magnitude of the normal component
+
+$$
+h=\abs{\vct{A}_2^{\mathsf T}\vct{n}}=\frac{\abs{ad-bc}}{L}
+$$
 
 ::: {.key-point}
-\begin{align*}
-\text{Area}&=(\text{base length})(\text{height})=Lh\\
-&=L\frac{\abs{ad-bc}}{L}=\abs{\det(\mat{A})}
-\end{align*}
+$$
+\text{Area}=Lh=\abs{ad-bc}=\abs{\det(\mat{A})}
+$$
 :::
 :::
 :::
@@ -206,6 +206,9 @@ h\;\text{(height)}&=\abs{\vct{A}_2^{\mathsf T}\vct{n}}
   on the left, $ad-bc<0$ on the right
 
 ::: {.notes}
+Rotating the base vector a quarter turn counterclockwise gives $(-c,a)^{\mathsf T}$,
+which is perpendicular to the base and has the same length $L$. Dividing by
+$L$ gives a unit vector.
 The dot product with a unit vector gives the signed component in that
 direction: $\vct{A}_2^{\mathsf T}\vct{n}
 =\lVert\vct{A}_2\rVert\cos\theta$, where $\theta$ is the angle between
@@ -272,10 +275,9 @@ The same diagonal-product rule holds for lower-triangular matrices
 
 To compute $\det(\mat{A})$:
 
-1. Eliminate to triangular form using row replacements and swaps
-2. Avoid normalizing [pivot]({{< meta decks.d01.file >}}#pivots-organize-elimination) rows; otherwise track the scaling
-3. If elimination used $s$ swaps, then
-   $\det(\mat{A})=(-1)^s\prod_{j=1}^n u_{jj}$
+1. Use row replacements and $s$ row swaps to reach triangular form
+2. With no row scalings, $\det(\mat{A})=(-1)^s\prod_{j=1}^n u_{jj}$
+3. For each row scaling $R_i\gets cR_i$ (for example, to normalize a [pivot]({{< meta decks.d01.file >}}#pivots-organize-elimination)), divide the signed product by $c$
 
 ## The PLU example already contains the determinant
 
@@ -605,11 +607,12 @@ Hence $c_1=c_2=0$ is the only constant-coefficient relation
 ::: {.notes}
 This previews linear independence, which will be defined in [Bases and Coordinates]({{< meta decks.d07.file >}}#independence-means-the-zero-vector-has-one-construction). For $n$ functions, the Wronskian is an $n\times n$ determinant whose
 rows use derivatives of orders $0,\ldots,n-1$. A nonzero Wronskian at one
-point proves linear independence. The converse fails for arbitrary
-differentiable functions. For $n$ solutions of the same homogeneous
-$n$th-order linear ODE with continuous coefficients, linear independence is
-equivalent to a nonzero Wronskian at one—and hence every—point. The
-coefficients in the linear relation are constants, not functions of $t$.
+point proves linear independence. The converse requires additional hypotheses.
+Suppose the $n$ functions solve the same homogeneous $n$th-order linear ODE
+in normal form (leading coefficient $1$) on an interval, with all coefficients
+continuous there. They are linearly independent on that interval if and only
+if their Wronskian is nonzero at one point of the interval. In that case it is
+nonzero throughout the interval. The linear relation uses constant coefficients.
 :::
 
 ## A Jacobian is the local linear map
@@ -812,7 +815,7 @@ These row transformations avoid dividing by a trigonometric function.
 
 | Matrix of derivatives | What its columns represent | What the determinant tells us |
 |:---|:---|:---|
-| Wronskian | functions and successive derivatives | rules out a constant-coefficient relation |
+| Wronskian | functions and successive derivatives | a nonzero value at one point rules out a nontrivial constant-coefficient relation |
 | Jacobian | responses to coordinate displacements | local scale, orientation, or collapse |
 
 Both use derivatives, but their columns have [different meanings]{.alert}
