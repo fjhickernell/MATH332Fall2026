@@ -1599,80 +1599,283 @@ Instructor review remains open.
 
 # What Can We Do with Vectors and Matrices? {#course-recap}
 
-\* Optional
+<h3>Solve</h3>
 
-<h3>Solve</h3> 
-- Systems of equations $\mat{A}\vct{x}=\vct{b} \xrightarrow{\text{augmented matrix}} [\mat{A} \mid \vct{b}] \xrightarrow[\text{get echelon form}]{\text{row operations}} [\mat{U} \mid \vct{c}] \xrightarrow{\text{back substitution}} \vct{x}$
-  - One solutions if every row has a [pivot]{.alert}
-  - Otherwise, zero or infinitely many solutions, depending on $\vct{b}$
-- Matrix [inversion]{.alert}  $[\mat{A}\mid\mat{I}]\longrightarrow[\mat{I}\mid\mat{A}^{-1}]$ for nonsingular (square) $\mat{A}$
-- Regression finds $\displaystyle \widehat{\vct{x}} := \argmin_{\vct{x}} \lVert \mat{A} \vct{x} - \vct{b} \rVert = (\mat{A}^\top\mat{A})^{-1} \mat{A}^\top \vct{b} = \mat{R}^{-1} \mat{Q}^\top \vct{b}$
+- Solve $\mat{A}\vct{x}=\vct{b}$ by row-reducing $[\mat{A}\mid\vct{b}]$ and reading the [pivots]({{< meta decks.d01.file >}}#pivots-organize-elimination)
+  - Augmented-column pivot gives $[0\ \cdots\ 0\mid c_i]$, a contradiction $0=c_i$ with $c_i\ne 0$
+  - Coefficient pivot in every row $\implies$ solvable for every $\vct{b}$
+  - Pivot in every coefficient column $\implies$ at most one solution
+- Write all solutions as $\vct{x}\in\vct{x}_p+\operatorname{null}(\mat{A})$ for a particular solution $\vct{x}_p$
+- This $2\times3$ system is solvable for every $\vct{b}\in\reals^2$ because both rows have coefficient pivots
+
+    $$
+    \left[\begin{array}{ccc|c}1&2&0&b_1\\2&4&1&b_2\end{array}\right]
+    \quad\xrightarrow{R_2\gets R_2-2R_1}\quad
+    \left[\begin{array}{ccc|c}\boxed{1}&2&0&b_1\\0&0&\boxed{1}&b_2-2b_1\end{array}\right]
+    $$
+
+  - Pivots in columns 1 and 3 leave $x_2=t$ free, with $x_1=b_1-2t$, $x_3=b_2-2b_1$, and $t\in\reals$
+
+- Invert a nonsingular square matrix
+  $\qquad [\mat{A}\mid\mat{I}]\longrightarrow[\mat{I}\mid\mat{A}^{-1}]$
+
+::: {.notes}
+Write r = rank(A) and n for the number of unknowns. An augmented-column pivot
+makes the augmented rank larger than r. With equal ranks, there is one solution
+when r = n, otherwise infinitely many over the reals. In the 2-by-3 example,
+every right-hand side gives a line of solutions parametrized by $t\in\reals$.
+:::
+
+---
+
+- [Fit by least squares](#fit-a-line-to-three-observations) by making the residual as short as possible
+
+    $$
+    \widehat{\vct{x}}\in\argmin_{\vct{x}}\|\mat{A}\vct{x}-\vct{b}\|^2
+    \quad\Longleftrightarrow\quad
+    \mat{A}^\top(\vct{b}-\mat{A}\widehat{\vct{x}})=\vct{0}
+    $$
+
+- For full column rank, get the unique coefficients from the normal equations or reduced QR
+
+    $$
+    \widehat{\vct{x}}=(\mat{A}^\top\mat{A})^{-1}\mat{A}^\top\vct{b},
+    \qquad
+    \mat{A}=\mat{Q}\mat{R}\ \longrightarrow\ \mat{R}\widehat{\vct{x}}=\mat{Q}^\top\vct{b}
+    $$
+
+- \* Use the [SVD pseudoinverse](#the-pseudoinverse-reverses-the-nonzero-stretches) for the least-squares solution of minimum norm, even with rank deficiency
+
+    $$
+    \widehat{\vct{x}}=\mat{A}^{\dagger}\vct{b}
+    =\mat{V}_r\mat{\Sigma}_r^{-1}\mat{U}_r^\top\vct{b}
+    =\sum_{j=1}^r\frac{\vct{U}_j^\top\vct{b}}{\sigma_j}\vct{V}_j
+    $$
+
+::: {.small .text-end}
+\* Optional topic
+:::
+
+::: {.notes}
+The inverse formula for the normal equations is an identity. With QR,
+compute $\mat{Q}^\top\vct{b}$ and use back substitution. In the compact SVD
+only the positive singular values occur, and the pseudoinverse selects the
+coefficient vector with smallest Euclidean norm among all least-squares minimizers.
+For full column rank this is the same unique solution as with QR.
+
+* Weighted least squares minimizes $\|\mat{W}^{1/2}(\mat{A}\vct{x}-\vct{b})\|^2$.
+  Small singular values amplify perturbations. In the full-column-rank case
+  the 2-norm condition number is $\sigma_{\max}/\sigma_{\min}$.
+  Truncation and ridge limit the influence of small singular values.
+:::
+
+---
+
+<h3>Add, multiply, and transpose</h3>
+
+- Add and scale componentwise for vectors or matrices of the same shape
+
+    $$
+    (\alpha\vct{u}+\beta\vct{v})_i=\alpha u_i+\beta v_i,
+    \qquad
+    (\alpha\mat{A}+\beta\mat{B})_{ij}=\alpha a_{ij}+\beta b_{ij}
+    $$
+
+- [Multiply matrices]({{< meta decks.d01.file >}}#matrix-matrix-multiplication-collects-dot-products) when the inner dimensions agree
+
+    $$
+    (\mat{A}\mat{B})_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj},
+    \qquad
+    \mat{A}\in\reals^{m\times n},\quad \mat{B}\in\reals^{n\times p},\quad
+    \mat{A}\mat{B}\in\reals^{m\times p}
+    $$
+
+- Regroup and distribute compatible products
+  $\qquad (\mat{A}\mat{B})\mat{C}=\mat{A}(\mat{B}\mat{C})$,
+  $\quad \mat{A}(\mat{B}+\mat{C})=\mat{A}\mat{B}+\mat{A}\mat{C}$
+- Transpose to exchange rows and columns
+
+    $$
+    (\mat{A}^\top)_{ij}=a_{ji},
+    \qquad (\mat{A}^\top)^\top=\mat{A},
+    \qquad (\mat{A}\mat{B})^\top=\mat{B}^\top\mat{A}^\top
+    $$
+
+- Form a dot product or an outer product for $\vct{u},\vct{v}\in\reals^n$
+  $\qquad \vct{u}^\top\vct{v}=\sum_i u_iv_i$,
+  $\quad (\vct{u}\vct{v}^\top)_{ij}=u_iv_j$
 
 ---
 
 <h3>Represent</h3>
 
+- Work in a [vector space]({{< meta decks.d06.file >}}#a-vector-space-starts-with-objects-and-two-operations) of tuples, polynomials, functions, or matrices
+  - Test a subspace $S\subseteq V$ by checking $0\in S$ and $\alpha u+\beta v\in S$ for all $u,v\in S$ and scalars $\alpha,\beta$
+- Expand in a basis $\mathcal{B}=\{b_1,\ldots,b_n\}$ that [spans]{.alert} $V$ and is [linearly independent]{.alert}
+
+    $$
+    x=\sum_{j=1}^n c_jb_j=[b_1\ \cdots\ b_n][x]_{\mathcal{B}},
+    \qquad [x]_{\mathcal{B}}=[c_1,\ldots,c_n]^\top,
+    \qquad \dim V=n
+    $$
+
+- Change coordinates in $\reals^n$ using basis matrices $\mat{P}_{\mathcal{B}}$ and $\mat{P}_{\mathcal{C}}$
+  $\qquad [\vct{x}]_{\mathcal{C}}=\mat{P}_{\mathcal{C}}^{-1}\mat{P}_{\mathcal{B}}[\vct{x}]_{\mathcal{B}}$
+- Read the [matrix spaces]({{< meta decks.d08.file >}}#a-matrix-has-four-fundamental-subspaces) of $\mat{A}\in\reals^{m\times n}$ from elimination
+  - The original pivot columns $\vct{A}_{j_1},\ldots,\vct{A}_{j_r}$ form a basis for $\operatorname{col}(\mat{A})$
+
+    \begin{gather*}
+    \operatorname{col}(\mat{A})=\operatorname{span}\{\vct{A}_{j_1},\ldots,\vct{A}_{j_r}\},
+    \qquad \operatorname{rank}(\mat{A})=r,
+    \qquad \operatorname{nullity}(\mat{A})=n-r \\
+    \operatorname{col}(\mat{A})=\operatorname{null}(\mat{A}^\top)^\perp,
+    \qquad \operatorname{row}(\mat{A})=\operatorname{null}(\mat{A})^\perp \\
+    \mat{A}\vct{x}=\vct{b}\;\text{is solvable}\iff\vct{b}\in\operatorname{col}(\mat{A}),
+    \qquad \text{columns are independent}\iff\operatorname{null}(\mat{A})=\{\vct{0}\}
+    \end{gather*}
+
+::: {.notes}
+The column-space basis uses the original columns with the indicated indices.
+The nonzero echelon rows give a basis for the row space. Set the right-hand
+side to zero and vary one free variable at a time to find a basis for the
+null space. The left null space solves $\mat{A}^\top\vct{y}=\vct{0}$. A
+nonzero Wronskian at one point certifies independence of functions with
+the required derivatives.
+
+For covariance PCA, the centered data matrix $\mat{X}$ has $m>1$ rows. Unit
+eigenvectors $\vct{q}_j$ of $\mat{X}^\top\mat{X}/(m-1)$ give scores
+$\mat{X}\vct{q}_j$ of sample variance $\|\mat{X}\vct{q}_j\|^2/(m-1)=\lambda_j$.
+See [principal directions]({{< meta decks.d08.file >}}#pca-separates-sample-variation-from-zero-variation-directions).
+
+* Fourier coordinates use $c_k=\langle q_k,f\rangle$ for orthonormal modes.
+  Frames, infinite bases, and tensor product bases give further ways to
+  represent objects. Kernels and ranges generalize null and column spaces.
+:::
+
+---
+
 <h3>Decompose or factor</h3>
+
+- Record elimination of a square matrix as $\mat{A}=\mat{P}\mat{L}\mat{U}$, with $\mat{L}$ unit lower and $\mat{U}$ upper triangular
+- Find eigenvalues and eigenspaces over the chosen field, then diagonalize when they provide a basis
+
+    \begin{gather*}
+    \det(\lambda\mat{I}-\mat{A})=0,\qquad
+    E_\lambda=\operatorname{null}(\mat{A}-\lambda\mat{I}),\qquad
+    \text{eigenbasis exists}\iff\sum_\lambda\dim E_\lambda=n \\
+    \mat{A}=\mat{V}\mat{D}\mat{V}^{-1},
+    \qquad \mat{D}=\operatorname{diag}(\lambda_j),
+    \qquad \mat{A}=\mat{Q}\mat{D}\mat{Q}^\top\quad\text{(real symmetric)}
+    \end{gather*}
+
+- Check the spectrum over $\mathbb{C}$, counting algebraic multiplicity
+  $\qquad \operatorname{tr}(\mat{A})=\sum_j\lambda_j$,
+  $\quad \det(\mat{A})=\prod_j\lambda_j$
+- Build an orthonormal column basis by Gram–Schmidt
+  $\qquad \mat{A}=\mat{Q}\mat{R}$, $\mat{Q}^\top\mat{Q}=\mat{I}$, $\mat{R}$ upper triangular (full column rank)
+- \* Factor through original pivot columns and nonzero RREF rows $\qquad \mat{A}=\mat{C}\mat{R}$
+- \* Factor into singular directions and positive stretches $\qquad \mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top$
+
+::: {.small .text-end}
+\* Optional topics
+:::
+
+::: {.notes}
+In the PLU factorization, P restores the original row order.
+Nonreal eigenvalues of a real matrix occur in conjugate pairs. Gram–Schmidt
+gives reduced QR for full column rank. The R in the rank factorization is the
+nonzero part of the RREF and has a separate role.
+
+* The compact SVD retains the r positive singular values. Keeping the largest
+  k terms $\sum_{j=1}^k\sigma_j\vct{U}_j\vct{V}_j^\top$ gives a best rank-at-most-k
+  approximation in both the spectral and Frobenius norms.
+:::
+
+---
 
 <h3>Length and angles</h3>
 
+- Choose an [inner product]{.alert} $\langle u, v\rangle$ for real vectors or real continuous functions
+
+    $$
+    \vct{u}^\top\vct{v},\qquad
+    \vct{u}^\top\mat{W}\vct{v}\ \ (\mat{W}\text{ symmetric positive definite}),
+    \qquad \int_a^b u(t)v(t)\,\dif t\quad(a<b)
+    $$
+
+- Measure length, distance, and angle
+
+    \begin{gather*}
+    \|\vct{u}\|=\sqrt{\langle\vct{u},\vct{u}\rangle},
+    \qquad d(\vct{u},\vct{v})=\|\vct{u}-\vct{v}\|,
+    \qquad |\langle\vct{u},\vct{v}\rangle|\le\|\vct{u}\|\,\|\vct{v}\| \\
+    \cos\theta=\frac{\langle\vct{u},\vct{v}\rangle}{\|\vct{u}\|\,\|\vct{v}\|}
+    \quad(\vct{u}\ne\vct{0},\;\vct{v}\ne\vct{0})
+    \end{gather*}
+
+- Project in the Euclidean inner product onto $S=\operatorname{col}(\mat{Q})$, with $\mat{Q}^\top\mat{Q}=\mat{I}$
+
+    $$
+    \vct{p}=\mat{Q}\mat{Q}^\top\vct{b},
+    \qquad \vct{b}-\vct{p}\in S^\perp,
+    \qquad \|\vct{b}\|^2=\|\vct{p}\|^2+\|\vct{b}-\vct{p}\|^2
+    $$
+
+---
+
 <h3>Area and volume</h3>
+
+- Measure area and signed volume from edges $\vct{u},\vct{v},\vct{w}\in\reals^3$
+
+    \begin{align*}
+    \text{Parallelogram area}&=\|\vct{u}\times\vct{v}\| \\
+    \text{Parallelepiped signed volume}&=(\vct{u}\times\vct{v})^\top\vct{w}
+      =\det([\vct{u}\ \vct{v}\ \vct{w}])
+    \end{align*}
+
+- Scale volume by $|\det(\mat{A})|$ under a square linear map
+
+    \begin{gather*}
+    \det(\mat{A})=(-1)^s\prod_i u_{ii}
+    \quad\text{(reduce to upper triangular}\;\mat{U}\;\text{using}\;s\;\text{swaps and no row scaling)} \\
+    \det(\mat{B}\mat{A})=\det(\mat{B})\det(\mat{A}),
+    \qquad \det(\mat{A})\ne 0\iff\mat{A}\text{ is invertible}
+    \end{gather*}
+
+- Scale volume locally by $|\det(\mat{J})|$ for a differentiable coordinate map with square Jacobian $\mat{J}$
+
+---
 
 <h3>Transform</h3>
 
+- Build the standard matrix of a linear map from the images of the standard basis vectors
 
+    $$
+    \mat{A}=[T(\vct{e}_1)\ \cdots\ T(\vct{e}_n)],
+    \qquad \mat{A}\vct{x}=\sum_j x_j\vct{A}_j,
+    \qquad (\mat{A}\vct{x})_i=\vct{a}_i^\top\vct{x}
+    $$
 
+- Use domain basis $\mathcal{B}$ and codomain basis $\mathcal{C}$
+  $\qquad \mat{M}_{\mathcal{C}\leftarrow\mathcal{B}}=\mat{P}_{\mathcal{C}}^{-1}\mat{A}\mat{P}_{\mathcal{B}}$
+- Compose maps and undo a composition
+  $\qquad (\mat{B}\mat{A})\vct{x}=\mat{B}(\mat{A}\vct{x})$,
+  $\quad (\mat{B}\mat{A})^{-1}=\mat{A}^{-1}\mat{B}^{-1}$ for invertible factors
+- Evaluate matrix functions by diagonalizing when possible
+  $\qquad \mat{A}=\mat{V}\mat{D}\mat{V}^{-1}\implies f(\mat{A})=\mat{V}f(\mat{D})\mat{V}^{-1}$
+- Model evolution by powers or the matrix exponential
 
+    \begin{gather*}
+    \vct{x}_{k+1}=\mat{A}\vct{x}_k\implies \vct{x}_k=\mat{A}^k\vct{x}_0,
+    \qquad \vct{x}'(t)=\mat{A}\vct{x}(t)\implies \vct{x}(t)=e^{t\mat{A}}\vct{x}(0) \\
+    \sum_{k=0}^\infty\mat{A}^k=(\mat{I}-\mat{A})^{-1}
+    \qquad\text{if every}\;|\lambda_j|<1
+    \end{gather*}
 
+::: {.notes}
+Examples include rotations, reflections, stretches and projections.
 
-
-- Add, scale, multiply, transpose — $\alpha\vct{u}+\beta\vct{v}$, $\alpha\mat{A}+\beta\mat{B}$, $\mat{A}\mat{B}$, $\mat{A}^\top$
-- Apply a map — $\mat{A}\vct{x}=\sum_j x_j\vct{A}_j$, with $(\mat{A}\vct{x})_i=\vct{a}_i^\top\vct{x}$
-- Build maps from basis images — $\mat{A}=[T(\vct{e}_1)\ \cdots\ T(\vct{e}_n)]$ for rotations, reflections, stretches, projections
-- Compose and undo — $(\mat{B}\mat{A})\vct{x}=\mat{B}(\mat{A}\vct{x})$, $(\mat{B}\mat{A})^{-1}=\mat{A}^{-1}\mat{B}^{-1}$
-- Determinant — $\det(\mat{A})=(-1)^s\prod_i u_{ii}$ after $s$ swaps and elimination without row scaling
-- Signed scale — $\det(\mat{A}\mat{B})=\det(\mat{A})\det(\mat{B})$, $\det(\mat{A})\ne0\iff\mat{A}$ invertible
-- Local scale $\lvert\det(\mat{J})\rvert$, Wronskian $W(t)\ne0\implies$ independent functions
-
----
-
-<h2>What Can We Do with Vectors and Matrices?</h2>
-
-- Subspace test — $\vct{0}\in S$, $\alpha\vct{u}+\beta\vct{v}\in S$ for $\vct{u},\vct{v}\in S$
-- Span — $\mat{A}\vct{c}=\vct{b}$ solvable · Independence — $\operatorname{null}(\mat{A})=\{\vct{0}\}$
-- Basis — independent + spanning, $\dim V=\#\text{ basis vectors}$ for vectors, polynomials, functions, matrices
-- Four spaces — original pivot columns, nonzero echelon rows, $\mat{A}\vct{x}=\vct{0}$, $\mat{A}^\top\vct{y}=\vct{0}$
-- Rank and compatibility — $\operatorname{rank}(\mat{A})+\operatorname{nullity}(\mat{A})=n$, $\vct{b}\in\operatorname{col}(\mat{A})\iff\vct{b}\perp\operatorname{null}(\mat{A}^\top)$
-- Change coordinates — $[\vct{x}]_{\mathcal C}=\mat{P}_{\mathcal C}^{-1}\mat{P}_{\mathcal B}[\vct{x}]_{\mathcal B}$, map matrix $\mat{P}_{\mathcal C}^{-1}\mat{A}\mat{P}_{\mathcal B}$
-- Eigenvalues and eigenspaces — $\det(\lambda\mat{I}-\mat{A})=0$, $\operatorname{null}(\mat{A}-\lambda\mat{I})$
-- Diagonalize if $\sum_\lambda\dim\operatorname{null}(\mat{A}-\lambda\mat{I})=n$ over the chosen field
-- Check the spectrum — $\operatorname{tr}(\mat{A})=\sum_j\lambda_j$, $\det(\mat{A})=\prod_j\lambda_j$, conjugate pairs for real $\mat{A}$
-- Powers and functions — $f(\mat{A})=\mat{V}f(\mat{D})\mat{V}^{-1}$ in an eigenbasis, $\vct{x}_k=\mat{A}^k\vct{x}_0$, $\vct{x}(t)=e^{t\mat{A}}\vct{x}(0)$
-
----
-
-<h2>What Can We Do with Vectors and Matrices?</h2>
-
-- $\mat{A}=\mat{P}\mat{L}\mat{U}$ — $\mat{P}$ restores row order, $\mat{L}$ unit lower triangular, $\mat{U}$ upper triangular for square $\mat{A}$
-- \* $\mat{A}=\mat{C}\mat{R}$ — $\mat{C}$ original pivot columns, $\mat{R}$ nonzero RREF rows
-- $\mat{A}=\mat{V}\mat{D}\mat{V}^{-1}$ — $\mat{V}$ eigenbasis, $\mat{D}=\operatorname{diag}(\lambda_j)$, $\mat{V}^{-1}=\mat{V}^\top$ for an orthonormal eigenbasis
-- $\mat{A}=\mat{Q}\mat{R}$ — full column rank, $\mat{Q}^\top\mat{Q}=\mat{I}$, $\mat{R}$ upper triangular
-- \* $\mat{A}=\mat{U}_r\mat{\Sigma}_r\mat{V}_r^\top$ — SVD, orthonormal columns in $\mat{U}_r,\mat{V}_r$, positive diagonal $\mat{\Sigma}_r$
-- Inner products — $\vct{u}^\top\vct{v}$, $\vct{u}^\top\mat{W}\vct{v}$ ($\mat{W}\succ0$), $\int fg$
-- Length, distance, angle — $\|\vct{u}\|^2=\langle\vct{u},\vct{u}\rangle$, $\|\vct{u}-\vct{v}\|$, $\cos\theta=\langle\vct{u},\vct{v}\rangle/(\|\vct{u}\|\|\vct{v}\|)$
-- Cross and triple products — $\vct{u}\times\vct{v}$ normal, $\|\vct{u}\times\vct{v}\|$ area, $\vct{w}^\top(\vct{u}\times\vct{v})$ signed volume
-- Gram–Schmidt and projection — orthonormal columns in $\mat{Q}$, $\vct{p}=\mat{Q}\mat{Q}^\top\vct{b}$
-- [Least squares](#fit-a-line-to-three-observations) — $\mat{A}^\top(\vct{b}-\mat{A}\widehat{\vct{x}})=\vct{0}$, solve $\mat{R}\widehat{\vct{x}}=\mat{Q}^\top\vct{b}$ using reduced QR
-
----
-
-<h2>What Can We Do with Vectors and Matrices?</h2>
-
-- PCA — covariance eigenvectors, variance along direction $j$ given by $\lambda_j$
-- Matrix series — $\sum_{k=0}^\infty\mat{A}^k=(\mat{I}-\mat{A})^{-1}$ if every $|\lambda_j|<1$
-- \* Frames, infinite bases, abstract kernels and ranges, generalized eigenvector chains
-- \* Weighted least squares — $\min_{\vct{x}}\|\mat{W}^{1/2}(\mat{A}\vct{x}-\vct{b})\|^2$
-- \* SVD tools — rank-$k$ truncation, $\widehat{\vct{x}}=\mat{A}^+\vct{b}$ (minimum norm), $\kappa(\mat{A})=\sigma_{\max}/\sigma_{\min}$ (full column rank), ridge
-- \* Function approximation — complex inner products, Fourier coefficients $c_k=\langle q_k,f\rangle$
-- \* Principal axes and tensors — $\vct{x}^\top\mat{A}\vct{x}=\sum_j\lambda_j y_j^2$ in an orthonormal eigenbasis, product bases $\vct{u}_i\otimes\vct{v}_j$
-- \* Signals and networks — DFT/FFT, convolution, power iteration, PageRank, graph Laplacians, left-null compatibility
+* Generalized eigenvector chains handle defective matrices. Optional applications
+  include principal axes of quadratic forms, signal transforms and convolution,
+  power iteration and PageRank, and graph Laplacians.
+:::
