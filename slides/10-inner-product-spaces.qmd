@@ -1604,7 +1604,7 @@ Instructor review remains open.
 
 <h3>Solve</h3>
 
-- Solve $\mat{A}\vct{x}=\vct{b}$ by row-reducing $[\mat{A}\mid\vct{b}]$ and reading the [pivots]({{< meta decks.d01.file >}}#pivots-organize-elimination)
+- Solve $\mat{A}\vct{x}=\vct{b}$ by row-reducing $[\mat{A}\mid\vct{b}]$ to $[\mat{U} \mid \vct{c}]$ and reading the [pivots]({{< meta decks.d01.file >}}#pivots-organize-elimination)
   - Augmented-column pivot gives $[0\ \cdots\ 0\mid c_i]$, a contradiction $0=c_i$ with $c_i\ne 0$
   - Coefficient pivot in every row $\implies$ solvable for every $\vct{b}$
   - Pivot in every coefficient column $\implies$ at most one solution
