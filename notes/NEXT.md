@@ -1,29 +1,28 @@
 # Next task
 
-## Immediate next work — December 1 review and Quiz 5
+## Immediate next work — December 3 review, Quiz 5 grading, and final preparation
 
-Review the revised [course recap](../slides/10-inner-product-spaces.qmd#course-recap)
-in Inner Product Spaces before showing it on December 1. Solve includes the
-$2\times3$ pivot example and continues with least squares using QR and optional
-SVD. Represent starts with general vector spaces and then develops matrix-space
-identities. In “Decompose or factor,” the rank factorization and compact SVD
-now share an optional continuation after QR. The recap also reviews basic
-matrix operations. Its
-[Equivalences section](../slides/10-inner-product-spaces.qmd#equivalences)
-covers exact solutions for a fixed right-hand side and for every right-hand
-side, square-matrix invertibility, and uniqueness of least-squares coefficients.
-Take questions from the November 24 recording, then work through the
+The December 1 review covered the
+[course recap](../slides/10-inner-product-spaces.qmd#course-recap),
+[equivalences](../slides/10-inner-product-spaces.qmd#equivalences), and a
+worked diagonalization and matrix exponential. On December 3, start with
+student questions, then work through the
 [three-observation line fit](../slides/10-inner-product-spaces.qmd#fit-a-line-to-three-observations)
-using QR before the quiz. Finish the calculation and verify the residual.
+using QR and verify the residual. Revisit the
+[Leontief model](../slides/09-eigenvalues-and-eigenvectors.qmd#leontief-production-adds-successive-rounds-of-inputs)
+if time permits. See the [lecture ledger](LECTURE-UPDATES.md) for the recording
+and the verified calendar note.
 SVD and the later extensions are optional reading outside assessment coverage.
 
-Quiz 5 is Tuesday, December 1, during the last 15 minutes in PH 109. The
-20-point quiz covers **Matrix Spaces and Rank** and **Eigenvalues and
-Eigenvectors**. Canvas already lists [Quiz 5 Coverage](https://iit.instructure.com/courses/23913/discussion_topics/110773).
+Quiz 5 was administered December 1. Canvas lists
+[Quiz 5 Coverage](https://iit.instructure.com/courses/23913/discussion_topics/110773).
 Fred confirmed on November 30 that the quiz was prepared, printed, and emailed
 to the Center for Disability Resources (CDR). Confirm CDR receipt. Review the
 existing On Paper assignment and announcement settings before making further
 Canvas changes. Complete grading by December 7.
+
+The private final-exam draft is ready for instructor review. Prepare the
+student copy for the Center for Disability Resources by December 7.
 
 ## November 24 makeup lecture — posted to All Sections
 

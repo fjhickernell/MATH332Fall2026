@@ -2,11 +2,8 @@
 
 - Course: MATH 332
 - Meeting time: Tuesday and Thursday, 11:15 AM–12:45 PM America/Chicago
-- Latest fully reconciled instructional meeting: November 19, 2026
-- November 24 recording and course schedule checked against the recording.
-  December 1 continuation was saved and reopened in Apple Calendar.
-  Fantastical read-back is unavailable on this Mac because the Illinois Tech
-  account is not connected there.
+- Latest fully reconciled instructional meeting: December 1, 2026
+- December 3 continuation verified in Apple Calendar and Fantastical.
 
 | Instructional meeting | Status | Panopto recording | Next instructional event annotated | Checked |
 |---|---|---|---|---|
@@ -29,6 +26,7 @@
 | November 17, 2026 | Reconciled: diagonalization product and coordinate interpretation; distinct-eigenvalue independence; repeated roots, diagonalization criteria and a brief generalized-eigenvector introduction; complex eigenvalues, conjugate pairs and rotation/scaling practice. Powers previewed only; racket demonstration deferred | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=d7309470-7c79-4ab3-b0d8-b505013e4a77) | November 19, 2026, 11:15 AM–12:45 PM America/Chicago (CST), PH 109; Illinois Tech Fred → Calendar occurrence only; resume Deck 09, Powers and Dynamics → “Powers act separately on eigenbasis coordinates.” Existing continuation and preceding-lecture summary independently verified in Apple Calendar and Fantastical; retained earlier planning text; no calendar edit needed | November 17, 2026 |
 | November 19, 2026 | Reconciled the Leontief production solve by elimination and in eigenbasis coordinates, the tennis-racket instability demonstration, matrix powers and geometric series, and matrix functions and exponentials. The lecture began the quarter-turn exponential and deferred simplifying it to a real rotation. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=244c0a53-c7f0-46dd-b331-b507013e5558) | December 1, 2026, 11:15 AM–12:45 PM America/Chicago (CST), PH 109, Illinois Tech Fred → Calendar. Take questions from the planned November 24 recording before Quiz 5 and revisit the quarter-turn exponential as needed. Saved with Only This Event, reopened in Apple Calendar, and verified in Fantastical. | November 19, 2026 |
 | November 24, 2026 | Recording and schedule verified through QR least squares. SVD and later extensions are outside assessment coverage. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=eda3771e-75eb-4b1f-8034-b50d003a6c48) | December 1, 11:15 AM–12:45 PM CST, PH 109. Saved and reopened the Illinois Tech Calendar occurrence using Only This Event. Fantastical could not verify it because the Illinois Tech account is not connected on this Mac. | November 24, 2026 |
+| December 1, 2026 | Reconciled from captions and the whiteboard (53:38). Covered Deck 10 course recap and equivalences, then worked through diagonalization and the matrix exponential. The QR line fit and the Leontief question were deferred. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=9c05fb96-a53d-4a63-aec7-b51301322cbb) | December 3, 2026, 11:15 AM–12:45 PM CST, PH 109, Illinois Tech Fred → Calendar. Start with questions, then resume Deck 10 at “Fit a line to three observations” and revisit Leontief if time permits. Reopened in Apple Calendar and verified in Fantastical. December 1 retained its existing note. | December 2, 2026 |
 
 Assessment-only meetings do not require lecture reconciliation and are not
 continuation-note destinations. Compare this ledger with

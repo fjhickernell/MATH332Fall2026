@@ -5,7 +5,7 @@ css: schedule.css
 
 Classes normally meet Tuesdays and Thursdays at 11:25 AM in **PH 109**.
 
-Completed lecture topics through November 24 have been checked against the
+Completed lecture topics through December 1 have been checked against the
 Panopto recordings. Future topics are provisional and will be updated as
 assignments, quizzes, holidays, and examination details are finalized.
 
@@ -71,8 +71,8 @@ assignments, quizzes, holidays, and examination details are finalized.
 
 | Week | Date | Topic | Slides / Materials |
 |---:|---|---|---|
-| 16 | Tue Dec 1 | Review: bring questions from the recording and work through the three-observation line fit using QR before the quiz<span class="assessment-divider" aria-hidden="true"></span>**Quiz 5** | [Worked line fit](../slides/10-inner-product-spaces.html#fit-a-line-to-three-observations)<span class="assessment-divider" aria-hidden="true"></span>Covers<br>&nbsp;&nbsp;&nbsp;&nbsp;[Matrix Spaces and Rank](../slides/08-matrix-spaces-and-rank.html)<br>&nbsp;&nbsp;&nbsp;&nbsp;[Eigenvalues and Eigenvectors](../slides/09-eigenvalues-and-eigenvectors.html) |
-| | Thu Dec 3 | Review, bring your questions (tentative) | |
+| 16 | Tue Dec 1 | Course recap, equivalences for linear systems and least squares, and a worked diagonalization and matrix exponential<span class="assessment-divider" aria-hidden="true"></span>**Quiz 5** | [Course recap](../slides/10-inner-product-spaces.html#course-recap)<br>[Equivalences](../slides/10-inner-product-spaces.html#equivalences)<br>[Matrix functions](../slides/09-eigenvalues-and-eigenvectors.html#functions-act-separately-on-eigenbasis-coordinates)<span class="assessment-divider" aria-hidden="true"></span>Covers<br>&nbsp;&nbsp;&nbsp;&nbsp;[Matrix Spaces and Rank](../slides/08-matrix-spaces-and-rank.html)<br>&nbsp;&nbsp;&nbsp;&nbsp;[Eigenvalues and Eigenvectors](../slides/09-eigenvalues-and-eigenvectors.html) |
+| | Thu Dec 3 | Review (tentative). Bring your questions. We can continue with the three-observation line fit using QR and revisit the Leontief production model as time permits. | [Worked line fit](../slides/10-inner-product-spaces.html#fit-a-line-to-three-observations)<br>[Leontief model](../slides/09-eigenvalues-and-eigenvectors.html#leontief-production-adds-successive-rounds-of-inputs) |
 
 ### Final examinations
 
