@@ -21,6 +21,9 @@ Mathematical content should be maintained only in the slides.
    - [x] Audit all nine August 18–September 15 instructional recordings,
      reconcile actual schedule coverage, and save the September 22 continuation
      after the assessment-only September 17 meeting.
+   - [x] Reconcile the semester schedule through the December 3 final review.
+     The [lecture ledger](notes/LECTURE-UPDATES.md#december-3-final-review)
+     records the final instructional meeting.
 4. [x] Develop Deck 00: Why Linear Algebra? as the teaser and roadmap.
 5. [x] Develop and revise Deck 01: Systems and Matrices in
    `slides/01-systems-and-matrices.qmd`.

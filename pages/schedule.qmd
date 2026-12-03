@@ -5,9 +5,8 @@ css: schedule.css
 
 Classes normally meet Tuesdays and Thursdays at 11:25 AM in **PH 109**.
 
-Completed lecture topics through December 1 have been checked against the
-Panopto recordings. Future topics are provisional and will be updated as
-assignments, quizzes, holidays, and examination details are finalized.
+Lecture topics through the final review on December 3 have been checked
+against the Panopto recordings.
 
 ### August
 
@@ -72,7 +71,7 @@ assignments, quizzes, holidays, and examination details are finalized.
 | Week | Date | Topic | Slides / Materials |
 |---:|---|---|---|
 | 16 | Tue Dec 1 | Course recap, equivalences for linear systems and least squares, and a worked diagonalization and matrix exponential<span class="assessment-divider" aria-hidden="true"></span>**Quiz 5** | [Course recap](../slides/10-inner-product-spaces.html#course-recap)<br>[Equivalences](../slides/10-inner-product-spaces.html#equivalences)<br>[Matrix functions](../slides/09-eigenvalues-and-eigenvectors.html#functions-act-separately-on-eigenbasis-coordinates)<span class="assessment-divider" aria-hidden="true"></span>Covers<br>&nbsp;&nbsp;&nbsp;&nbsp;[Matrix Spaces and Rank](../slides/08-matrix-spaces-and-rank.html)<br>&nbsp;&nbsp;&nbsp;&nbsp;[Eigenvalues and Eigenvectors](../slides/09-eigenvalues-and-eigenvectors.html) |
-| | Thu Dec 3 | Review (tentative). Bring your questions. We can continue with the three-observation line fit using QR and revisit the Leontief production model as time permits. | [Review Questions (PDF)](../assets/review/MATH332-Fall2026-Review-Questions.pdf)<br>[Worked line fit](../slides/10-inner-product-spaces.html#fit-a-line-to-three-observations)<br>[Leontief model](../slides/09-eigenvalues-and-eigenvectors.html#leontief-production-adds-successive-rounds-of-inputs) |
+| | Thu Dec 3 | Final review. Solved a rectangular system using pivots and a free variable. Built a plane rotation and a polynomial change-of-basis matrix from the images of basis vectors. Reviewed inner products of functions and the QR least-squares equations, then used Gram–Schmidt to compute both factors of a rectangular matrix. | [Review Questions (PDF)](../assets/review/MATH332-Fall2026-Review-Questions.pdf)<br>[Rotation from basis vectors](../slides/03-matrix-structure-and-transformations.html#rotation-matrix-from-rotated-basis-vectors)<br>[Change of basis](../slides/07-bases-dimension-and-coordinates.html#change-of-basis-passes-through-the-vector)<br>[Angle between functions](../slides/10-inner-product-spaces.html#angle-between-one-and-t)<br>[Worked Gram–Schmidt calculation](../slides/10-inner-product-spaces.html#a-worked-gram-schmidt-calculation) |
 
 ### Final examinations
 

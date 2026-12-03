@@ -1,18 +1,12 @@
 # Next task
 
-## Immediate next work — December 3 review, Quiz 5 grading, and final preparation
+## Immediate next work — Quiz 5 grading and final preparation
 
-The December 1 review covered the
-[course recap](../slides/10-inner-product-spaces.qmd#course-recap),
-[equivalences](../slides/10-inner-product-spaces.qmd#equivalences), and a
-worked diagonalization and matrix exponential. On December 3, start with
-student questions, then work through the
-[three-observation line fit](../slides/10-inner-product-spaces.qmd#fit-a-line-to-three-observations)
-using QR and verify the residual. Revisit the
-[Leontief model](../slides/09-eigenvalues-and-eigenvectors.qmd#leontief-production-adds-successive-rounds-of-inputs)
-if time permits. See the [lecture ledger](LECTURE-UPDATES.md) for the recording
-and the verified calendar note.
-SVD and the later extensions are optional reading outside assessment coverage.
+The December 3 final review is reconciled. The last worked example used
+Gram–Schmidt to compute a reduced QR factorization. The December 8 final exam
+is the only remaining meeting. See the [lecture ledger](LECTURE-UPDATES.md#december-3-final-review)
+for the review topics and recording evidence. SVD and the later extensions
+remain optional reading outside assessment coverage.
 
 Quiz 5 was administered December 1. Canvas lists
 [Quiz 5 Coverage](https://iit.instructure.com/courses/23913/discussion_topics/110773).

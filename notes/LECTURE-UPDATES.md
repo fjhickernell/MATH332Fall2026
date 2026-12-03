@@ -2,8 +2,7 @@
 
 - Course: MATH 332
 - Meeting time: Tuesday and Thursday, 11:15 AM–12:45 PM America/Chicago
-- Latest fully reconciled instructional meeting: December 1, 2026
-- December 3 continuation verified in Apple Calendar and Fantastical.
+- Latest fully reconciled instructional meeting: December 3, 2026 (final review).
 
 | Instructional meeting | Status | Panopto recording | Next instructional event annotated | Checked |
 |---|---|---|---|---|
@@ -27,6 +26,7 @@
 | November 19, 2026 | Reconciled the Leontief production solve by elimination and in eigenbasis coordinates, the tennis-racket instability demonstration, matrix powers and geometric series, and matrix functions and exponentials. The lecture began the quarter-turn exponential and deferred simplifying it to a real rotation. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=244c0a53-c7f0-46dd-b331-b507013e5558) | December 1, 2026, 11:15 AM–12:45 PM America/Chicago (CST), PH 109, Illinois Tech Fred → Calendar. Take questions from the planned November 24 recording before Quiz 5 and revisit the quarter-turn exponential as needed. Saved with Only This Event, reopened in Apple Calendar, and verified in Fantastical. | November 19, 2026 |
 | November 24, 2026 | Recording and schedule verified through QR least squares. SVD and later extensions are outside assessment coverage. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=eda3771e-75eb-4b1f-8034-b50d003a6c48) | December 1, 11:15 AM–12:45 PM CST, PH 109. Saved and reopened the Illinois Tech Calendar occurrence using Only This Event. Fantastical could not verify it because the Illinois Tech account is not connected on this Mac. | November 24, 2026 |
 | December 1, 2026 | Reconciled from captions and the whiteboard (53:38). Covered Deck 10 course recap and equivalences, then worked through diagonalization and the matrix exponential. The QR line fit and the Leontief question were deferred. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=9c05fb96-a53d-4a63-aec7-b51301322cbb) | December 3, 2026, 11:15 AM–12:45 PM CST, PH 109, Illinois Tech Fred → Calendar. Start with questions, then resume Deck 10 at “Fit a line to three observations” and revisit Leontief if time permits. Reopened in Apple Calendar and verified in Fantastical. December 1 retained its existing note. | December 2, 2026 |
+| December 3, 2026 | Final review. Solved a rectangular system, constructed a rotation matrix and a change of polynomial basis, reviewed function inner products and the QR least-squares equations, and worked a reduced QR factorization through the last entry of $R$. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=864b7e8f-b862-450e-bc15-b515013c6401) | None. The December 8 final exam is the only remaining meeting. | December 3, 2026 |
 
 Assessment-only meetings do not require lecture reconciliation and are not
 continuation-note destinations. Compare this ledger with
@@ -564,3 +564,25 @@ verify the date, audience and stopping point.
 
 The [Canvas announcement](https://iit.instructure.com/courses/23913/discussion_topics/111188)
 includes the link and the reduced-QR clarification. The saved audience is All Sections.
+
+## December 3 final review
+
+The 1:24:41 recording starts at 11:18 AM CST. The class first solved a
+two-equation system with three unknowns, identifying pivot columns, bases for
+the row and column spaces, and a free variable. Student questions led to two
+ways to recover a matrix from what it does to basis vectors. The class
+constructed a clockwise 30-degree rotation from the standard basis and
+changed from a quadratic interpolation basis to the monomial basis. Deck 07’s
+“Change of basis passes through the vector” appears at 34:33.
+
+The inner-product review included weighted dot products and the angle between
+the functions $1$ and $t$ on $[0,1]$. The captions give the correct cosine
+$\sqrt{3}/2$ and then say 60 degrees. The [worked slide](../slides/10-inner-product-spaces.qmd#angle-between-one-and-t)
+gives the corresponding angle of 30 degrees.
+
+The class derived the least-squares triangular system and then carried out
+Gram–Schmidt for a matrix with three rows and two columns. The final board
+calculation used $R=Q^\top A$, checked the zero below the diagonal at 1:19:54,
+and reached the last entry $3/\sqrt{6}$ at 1:20:11. Exam logistics and
+post-class conversation followed. The proposed three-observation least-squares
+line fit and Leontief problem were not worked.
