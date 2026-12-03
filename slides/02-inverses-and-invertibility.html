@@ -908,6 +908,7 @@ In this deck
 <li><a href="#/reduce-beside-the-identity">Reduce beside the identity</a></li>
 <li><a href="#/find-an-inverse">Find an inverse</a></li>
 <li><a href="#/a-missing-pivot-proves-singularity">A missing pivot proves singularity</a></li>
+<li><a href="#/two-by-two-inverse">A hand shortcut for a <span class="math inline">\(2\times2\)</span> inverse</a></li>
 </ul>
 </section>
 <section id="reduce-beside-the-identity" class="slide level2">
@@ -1052,6 +1053,27 @@ In this deck
 <li>Missing pivot — <span class="math inline">\(\mat{A}\)</span> singular</li>
 <li>No inverse</li>
 </ul>
+</div>
+</section>
+<section id="two-by-two-inverse" class="slide level2">
+<h2>A hand shortcut for a <span class="math inline">\(2\times2\)</span> inverse</h2>
+<p>For a <span class="math inline">\(2\times2\)</span> matrix, compute its <a href="04-determinants.html#in-two-dimensions-ad-bc-is-signed-area">determinant</a> by hand</p>
+<p><span class="math display">\[
+\mat{A}=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix},
+\qquad \det(\mat{A})=ad-bc
+\]</span></p>
+<p>Swap the diagonal entries and negate the off-diagonal entries</p>
+<p><span class="math display">\[
+\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}
+\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}
+=(ad-bc)\mat{I}_2
+\]</span></p>
+<p>If <span class="math inline">\(ad-bc=0\)</span>, the matrix is singular. Otherwise, divide by <span class="math inline">\(ad-bc\)</span> to get</p>
+<p><span class="math display">\[
+\mat{A}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}
+\]</span></p>
+<div class="key-point">
+<p>This shortcut is specific to <span class="math inline">\(2\times2\)</span>. Our usual method in any size is to <a href="#/reduce-beside-the-identity">row-reduce beside the identity</a></p>
 </div>
 </section></section>
 <section>

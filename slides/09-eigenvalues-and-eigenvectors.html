@@ -889,13 +889,13 @@ p_{\mat{A}}(\lambda)=\det(\lambda\mat{I}_n-\mat{A})
 </section>
 <section id="find-eigenvalues-then-eigenvectors" class="slide level2">
 <h2>Example: find eigenvalues, then eigenvectors</h2>
-<p>Return to <span class="math inline">\(\mat{A}=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span></p>
+<p>For <span class="math inline">\(\mat{A}=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>, apply the <a href="04-determinants.html#in-two-dimensions-ad-bc-is-signed-area"><span class="math inline">\(2\times2\)</span> determinant shortcut</a> to <span class="math inline">\(\lambda\mat{I}-\mat{A}\)</span></p>
 <p><span class="math display">\[
 p_{\mat{A}}(\lambda)
 =\det\begin{bmatrix}\lambda-2&amp;-1\\-1&amp;\lambda-2\end{bmatrix}
 =(\lambda-2)^2-1=(\lambda-3)(\lambda-1)
 \]</span></p>
-<p>For each eigenvalue, solve a different homogeneous system:</p>
+<p>For each eigenvalue, row-reduce <span class="math inline">\(\mat{A}-\lambda\mat{I}\)</span> to find its null space</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -1207,11 +1207,16 @@ p_{\mat{U}}(\lambda)=\prod_{j=1}^n(\lambda-u_{jj})
 <section class="slide level2">
 
 <h3 id="diagonalize-and-read-the-coordinates">Example: diagonalize and read the coordinates</h3>
-<p>For <span class="math inline">\(\mat{A}=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>, choose</p>
+<p>For <span class="math inline">\(\mat{A}=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span>, match each eigenvector column to its eigenvalue</p>
 <p><span class="math display">\[
 \mat{V}=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},\qquad
-\mat{V}^{-1}=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},\qquad
 \mat{D}=\begin{bmatrix}3&amp;0\\0&amp;1\end{bmatrix}
+\]</span></p>
+<p>The <a href="02-inverses-and-invertibility.html#two-by-two-inverse"><span class="math inline">\(2\times2\)</span> inverse shortcut</a> gives</p>
+<p><span class="math display">\[
+\det(\mat{V})=1(-1)-1(1)=-2,\qquad
+\mat{V}^{-1}=\frac{1}{-2}\begin{bmatrix}-1&amp;-1\\-1&amp;1\end{bmatrix}
+=\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}
 \]</span></p>
 <p>For <span class="math inline">\(\vct{x}=[4,2]^\top\)</span>, write <span class="math inline">\(\vct{c}=[\vct{x}]_{\mathcal{V}}=\mat{V}^{-1}\vct{x}\)</span></p>
 <p><span class="math display">\[
