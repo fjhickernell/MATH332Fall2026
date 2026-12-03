@@ -293,6 +293,7 @@ Gauss–Jordan reduction records the row operations that turn $\mat{A}$ into $\m
 - [Reduce beside the identity](#reduce-beside-the-identity)
 - [Find an inverse](#find-an-inverse)
 - [A missing pivot proves singularity](#a-missing-pivot-proves-singularity)
+- [A hand shortcut for a $2\times2$ inverse](#two-by-two-inverse)
 
 ## Reduce beside the identity
 
@@ -447,6 +448,33 @@ $$
 ::: {.key-point}
 - Missing pivot — $\mat{A}$ singular
 - No inverse
+:::
+
+## A hand shortcut for a $2\times2$ inverse {#two-by-two-inverse}
+
+For a $2\times2$ matrix, compute its [determinant]({{< meta decks.d04.file >}}#in-two-dimensions-ad-bc-is-signed-area) by hand
+
+$$
+\mat{A}=\begin{bmatrix}a&b\\c&d\end{bmatrix},
+\qquad \det(\mat{A})=ad-bc
+$$
+
+Swap the diagonal entries and negate the off-diagonal entries
+
+$$
+\begin{bmatrix}a&b\\c&d\end{bmatrix}
+\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+=(ad-bc)\mat{I}_2
+$$
+
+If $ad-bc=0$, the matrix is singular. Otherwise, divide by $ad-bc$ to get
+
+$$
+\mat{A}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+$$
+
+::: {.key-point}
+This shortcut is specific to $2\times2$. Our usual method in any size is to [row-reduce beside the identity](#reduce-beside-the-identity)
 :::
 
 # Invertibility and Linear Systems

@@ -149,6 +149,8 @@ $$
 - swapping the two columns reverses orientation and changes the sign
 - dependent columns collapse the parallelogram and give determinant zero
 
+Use $ad-bc$ as a hand shortcut for $2\times2$ matrices only. Our usual method in any size is [elimination](#three-row-operations-control-the-determinant)
+
 ## Why the area is $\abs{ad-bc}$ {#area-proof}
 
 Use $\vct{A}_1=(a,c)^{\mathsf T}$ as the base edge and

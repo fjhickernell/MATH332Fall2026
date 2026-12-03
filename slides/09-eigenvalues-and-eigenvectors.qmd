@@ -237,7 +237,7 @@ unique eigenvector. Never divide a vector equation by a vector.
 
 ## Example: find eigenvalues, then eigenvectors {#find-eigenvalues-then-eigenvectors}
 
-Return to $\mat{A}=\begin{bmatrix}2&1\\1&2\end{bmatrix}$
+For $\mat{A}=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, apply the [$2\times2$ determinant shortcut]({{< meta decks.d04.file >}}#in-two-dimensions-ad-bc-is-signed-area) to $\lambda\mat{I}-\mat{A}$
 
 $$
 p_{\mat{A}}(\lambda)
@@ -245,7 +245,7 @@ p_{\mat{A}}(\lambda)
 =(\lambda-2)^2-1=(\lambda-3)(\lambda-1)
 $$
 
-For each eigenvalue, solve a different homogeneous system:
+For each eigenvalue, row-reduce $\mat{A}-\lambda\mat{I}$ to find its null space
 
 | $\lambda$ | $\mat{A}-\lambda\mat{I}$ | Solution condition | Eigenspace basis |
 |---|---|---|---|
@@ -522,12 +522,19 @@ an eigenvalue zero may still be diagonalizable; V, not D, must be invertible.
 
 ### Example: diagonalize and read the coordinates {#diagonalize-and-read-the-coordinates}
 
-For $\mat{A}=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, choose
+For $\mat{A}=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, match each eigenvector column to its eigenvalue
 
 $$
 \mat{V}=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad
-\mat{V}^{-1}=\tfrac12\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad
 \mat{D}=\begin{bmatrix}3&0\\0&1\end{bmatrix}
+$$
+
+The [$2\times2$ inverse shortcut]({{< meta decks.d02.file >}}#two-by-two-inverse) gives
+
+$$
+\det(\mat{V})=1(-1)-1(1)=-2,\qquad
+\mat{V}^{-1}=\frac{1}{-2}\begin{bmatrix}-1&-1\\-1&1\end{bmatrix}
+=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}
 $$
 
 For $\vct{x}=[4,2]^\top$, write $\vct{c}=[\vct{x}]_{\mathcal{V}}=\mat{V}^{-1}\vct{x}$

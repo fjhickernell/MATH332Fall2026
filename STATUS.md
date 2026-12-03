@@ -46,6 +46,9 @@ Mathematical content should be maintained only in the slides.
 
 ## Later course construction
 
+- [x] Add the [$2\times2$ inverse shortcut](slides/02-inverses-and-invertibility.qmd#two-by-two-inverse),
+  identify the corresponding determinant shortcut in Deck 04, and apply both
+  in Deck 09's worked eigenvalue and diagonalization examples.
 - [x] Add a concise tennis-racket continuation distinguishing the inertia
   tensor's positive moments from oscillating and growing small-wobble modes
   (November 19).

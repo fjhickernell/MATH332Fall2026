@@ -13,6 +13,11 @@ development without serving as student-facing course content.
   only to solve for one or a few right-hand sides, and reuse elimination
   structure or a factorization when many right-hand sides share the same
   coefficient matrix.
+- Teach row operations as the usual way to compute a determinant or an
+  inverse. For a $2\times2$ matrix, students may use the explicit formulas
+  to calculate by hand, especially when finding eigenvalues and inverting
+  an eigenvector basis matrix for diagonalization. Find the eigenvectors
+  by solving the shifted homogeneous systems.
 - Use applications to develop high-level interpretation and computational
   judgment. Unless a derivation is explicitly assigned, students should not
   need to memorize application-specific derivations; they should understand
