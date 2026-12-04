@@ -8,12 +8,13 @@ is the only remaining meeting. See the [lecture ledger](LECTURE-UPDATES.md#decem
 for the review topics and recording evidence. SVD and the later extensions
 remain optional reading outside assessment coverage.
 
-Quiz 5 was administered December 1. Canvas lists
-[Quiz 5 Coverage](https://iit.instructure.com/courses/23913/discussion_topics/110773).
-Fred confirmed on November 30 that the quiz was prepared, printed, and emailed
-to the Center for Disability Resources (CDR). Confirm CDR receipt. Review the
-existing On Paper assignment and announcement settings before making further
-Canvas changes. Complete grading by December 7.
+Quiz 5 was administered December 1, and CDR receipt is confirmed. Canvas lists
+both the [coverage announcement](https://iit.instructure.com/courses/23913/discussion_topics/110773)
+and the published [On Paper assignment](https://iit.instructure.com/courses/23913/assignments/105753).
+The [worked solutions announcement](https://iit.instructure.com/courses/23913/discussion_topics/111756)
+was posted to All Sections on December 4. Student View showed the announcement
+and attachment. Complete grading by December 7, then follow the usual workflow
+for grades, the score distribution, and the public answer-key release.
 
 The private final-exam draft is ready for instructor review. Prepare the
 student copy for the Center for Disability Resources by December 7.
