@@ -338,9 +338,8 @@ Mathematical content should be maintained only in the slides.
     publish Canvas and the [all-sections announcement](https://iit.instructure.com/courses/23913/discussion_topics/110395),
     and verify the WileyPLUS overview through Canvas Student View
     (November 14, 12:58 PM CST announcement).
-  - [ ] Review Assignment 6's WileyPLUS grading and actual Canvas score
-    transfer by November 29; no test answers or scores were entered during
-    publication verification.
+  - [x] Review Assignment 6's WileyPLUS-to-Canvas grade transfer (verified
+    December 5; original review target November 29).
   - [x] Release Test 1 grades, post the all-sections Canvas announcement, and
     publish the worked-answer PDF with its anonymous score distribution on the
     course site and in the test archive.

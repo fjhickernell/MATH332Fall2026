@@ -16,8 +16,10 @@ was posted to All Sections on December 4. Student View showed the announcement
 and attachment. Complete grading by December 7, then follow the usual workflow
 for grades, the score distribution, and the public answer-key release.
 
-The private final-exam draft is ready for instructor review. Prepare the
-student copy for the Center for Disability Resources by December 7.
+The final is ready for printing. The Dashboard records that the Center for
+Disability Resources handoff was completed December 7. The
+[Final Exam Topics announcement](https://iit.instructure.com/courses/23913/discussion_topics/111925)
+was posted to All Sections on December 7. Grade the final by December 14.
 
 ## November 24 makeup lecture — posted to All Sections
 
@@ -65,10 +67,9 @@ link, new-tab launch, Everyone, and blank Due/Until fields. Its instructor
 launch reaches the correct saved WileyPLUS dashboard. Canvas Student View
 successfully opens the WileyPLUS student overview, showing five questions,
 20 possible points, November 23 at 11:59 PM CST, three attempts, best-score
-grading and due-date auto-submission. No test answers or scores were entered;
-actual score transfer remains for the post-deadline grading review. Student
-View was exited. Chrome is reserved for Fred's independent work; continue
-external course work in Safari.
+grading and due-date auto-submission. No test answers or scores were entered
+during publication verification. Student View was exited. Chrome is reserved
+for Fred's independent work; continue external course work in Safari.
 
 The assignment page, Assignments table, Schedule link and one Deck 09 title
 reminder are prepared. The website and all twelve decks render successfully;
@@ -84,8 +85,9 @@ is published to **All Sections**, November 14 at **12:58 PM CST**. Its three
 links match the verified assignment details, Assignments page and Canvas item.
 A title search found no duplicate before publication. The
 [HTML reference](drafts/2026-11-14-assignment-6-announcement.html) preserves the
-published text; do not repost. Publication is complete. Grading/Canvas-transfer
-review remains due **November 29** (student deadline plus six calendar days).
+published text; do not repost. Publication is complete. The Canvas grade
+transfer was checked against WileyPLUS on December 5. The original review
+target was **November 29** (student deadline plus six calendar days).
 A focused Fantastical search did not identify a matching reminder in reviewed
 results; no reminder was changed, reconciliation remains unverified, and its
 original week view is restored.
