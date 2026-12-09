@@ -1,6 +1,6 @@
 # Next task
 
-## Immediate next work — Quiz 5 grading and final preparation
+## Immediate next work — Final grading
 
 The December 3 final review is reconciled. The last worked example used
 Gram–Schmidt to compute a reduced QR factorization. The December 8 final exam
@@ -8,13 +8,11 @@ is the only remaining meeting. See the [lecture ledger](LECTURE-UPDATES.md#decem
 for the review topics and recording evidence. SVD and the later extensions
 remain optional reading outside assessment coverage.
 
-Quiz 5 was administered December 1, and CDR receipt is confirmed. Canvas lists
-both the [coverage announcement](https://iit.instructure.com/courses/23913/discussion_topics/110773)
-and the published [On Paper assignment](https://iit.instructure.com/courses/23913/assignments/105753).
-The [worked solutions announcement](https://iit.instructure.com/courses/23913/discussion_topics/111756)
-was posted to All Sections on December 4. Student View showed the announcement
-and attachment. Complete grading by December 7, then follow the usual workflow
-for grades, the score distribution, and the public answer-key release.
+Canvas confirmed Quiz 5 grades posted on December 8. The
+[all-sections announcement](https://iit.instructure.com/courses/23913/discussion_topics/111969)
+includes the answer PDF with the anonymous stem-and-leaf plot. The same PDF
+is linked from [Quizzes and Tests](https://fjhickernell.github.io/MATH332Fall2026/pages/quizzes-and-tests.html#quiz-and-test-schedule)
+and stored in the [test archive](https://github.com/fjhickernell/HickernellTestArchive/blob/c56dcbab94602c6a2e41c5b63d68d47474e391c5/332/MATH332Quiz5Fall2026_Answers.pdf).
 
 The final is ready for printing. The Dashboard records that the Center for
 Disability Resources handoff was completed December 7. The
