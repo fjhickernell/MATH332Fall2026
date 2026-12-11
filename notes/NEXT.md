@@ -1,6 +1,6 @@
 # Next task
 
-## Immediate next work — Final grading
+## Immediate next work — Final course grades
 
 The December 3 final review is reconciled. The last worked example used
 Gram–Schmidt to compute a reduced QR factorization.
@@ -15,9 +15,14 @@ is linked from [Quizzes and Tests](https://fjhickernell.github.io/MATH332Fall202
 and stored in the [test archive](https://github.com/fjhickernell/HickernellTestArchive/blob/c56dcbab94602c6a2e41c5b63d68d47474e391c5/332/MATH332Quiz5Fall2026_Answers.pdf).
 
 The [Final Exam Topics announcement](https://iit.instructure.com/courses/23913/discussion_topics/111925)
-was posted to All Sections on December 7. Grade the final by December 14,
-then submit and verify final grades in Banner on Tuesday afternoon, December 15.
-The official deadline is Wednesday, December 16 at noon CST.
+was posted to All Sections on December 7. Final-exam grading is complete,
+and Canvas confirms the exam grades are posted. The answer key includes an
+anonymous stem-and-leaf plot and is linked from
+[Quizzes and Tests](https://fjhickernell.github.io/MATH332Fall2026/pages/quizzes-and-tests.html#quiz-and-test-schedule)
+and the [test archive](https://github.com/fjhickernell/HickernellTestArchive/blob/70ce55f88656c3b7f35fd0cb54693ee043f55f14/332/MATH332FinalExamFall2026_Answers.pdf).
+
+Submit and verify final course grades in Banner on Tuesday afternoon,
+December 15. The official deadline is Wednesday, December 16 at noon CST.
 
 ## November 24 makeup lecture — posted to All Sections
 
