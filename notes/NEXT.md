@@ -1,6 +1,12 @@
 # Next task
 
-## Immediate next work — Final course grades
+## Immediate next work — Post-semester course review
+
+Review the Deck 05 treatment of points and directions, the Deck 08 treatment
+of kernel, image, and rank–nullity, and the Decks 07–08 companion notebooks
+for line coordinates, initial values, oscillators, and terminology.
+
+## Final-exam closeout
 
 The December 3 final review is reconciled. The last worked example used
 Gram–Schmidt to compute a reduced QR factorization.
@@ -21,8 +27,8 @@ anonymous stem-and-leaf plot and is linked from
 [Quizzes and Tests](https://fjhickernell.github.io/MATH332Fall2026/pages/quizzes-and-tests.html#quiz-and-test-schedule)
 and the [test archive](https://github.com/fjhickernell/HickernellTestArchive/blob/70ce55f88656c3b7f35fd0cb54693ee043f55f14/332/MATH332FinalExamFall2026_Answers.pdf).
 
-Submit and verify final course grades in Banner on Tuesday afternoon,
-December 15. The official deadline is Wednesday, December 16 at noon CST.
+The instructor submitted final course grades to Banner on December 11.
+The submitted grades were verified against Canvas.
 
 ## November 24 makeup lecture — posted to All Sections
 
