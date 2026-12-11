@@ -3,8 +3,8 @@
 ## Immediate next work — Final grading
 
 The December 3 final review is reconciled. The last worked example used
-Gram–Schmidt to compute a reduced QR factorization. The December 8 final exam
-is the only remaining meeting. See the [lecture ledger](LECTURE-UPDATES.md#december-3-final-review)
+Gram–Schmidt to compute a reduced QR factorization.
+See the [lecture ledger](LECTURE-UPDATES.md#december-3-final-review)
 for the review topics and recording evidence. SVD and the later extensions
 remain optional reading outside assessment coverage.
 
@@ -14,10 +14,10 @@ includes the answer PDF with the anonymous stem-and-leaf plot. The same PDF
 is linked from [Quizzes and Tests](https://fjhickernell.github.io/MATH332Fall2026/pages/quizzes-and-tests.html#quiz-and-test-schedule)
 and stored in the [test archive](https://github.com/fjhickernell/HickernellTestArchive/blob/c56dcbab94602c6a2e41c5b63d68d47474e391c5/332/MATH332Quiz5Fall2026_Answers.pdf).
 
-The final is ready for printing. The Dashboard records that the Center for
-Disability Resources handoff was completed December 7. The
-[Final Exam Topics announcement](https://iit.instructure.com/courses/23913/discussion_topics/111925)
-was posted to All Sections on December 7. Grade the final by December 14.
+The [Final Exam Topics announcement](https://iit.instructure.com/courses/23913/discussion_topics/111925)
+was posted to All Sections on December 7. Grade the final by December 14,
+then submit and verify final grades in Banner on Tuesday afternoon, December 15.
+The official deadline is Wednesday, December 16 at noon CST.
 
 ## November 24 makeup lecture — posted to All Sections
 
